@@ -60,3 +60,5 @@ Partial VLM execution records are in `results/paddlevl_bank_pilot.json` (explici
 The Paddle VLM runner supports partial checkpoints and `--resume` for long CPU runs.
 
 A separate, completed actual VLM recognition diagnostic with known synthetic field-region crops recovered 11/12 values, 1 abstention, no wrong emissions; this is oracle localization rather than end-to-end extraction. See `results/paddlevl_oracle_crop.json`. The full-page pilot remains partial.
+
+The research explorer includes V2 cards sourced from the committed measured result JSON. The larger real-financial oracle crop VLM-vs-Tesseract comparison is underway (50 eligible native numeric words across 25 source pages, 100 local VLM forwards planned); code `scripts/treasury_vlm_crop.py`.

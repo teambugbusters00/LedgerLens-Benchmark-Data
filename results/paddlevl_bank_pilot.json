@@ -35,11 +35,11 @@
     "DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
     "DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
   },
-  "scope": "Partial whole-page synthetic diagnostic: one layout in three image conditions, not full-pilot accuracy. CPU timing under concurrent benchmark workload.",
+  "scope": "Partial whole-page synthetic diagnostic: three right-header conditions and one clean footer-box condition so far; not full-pilot accuracy. CPU timing under concurrent benchmark workload.",
   "note": "Synthetic controlled statement fixtures",
   "status": "partial_running",
   "planned_image_conditions": 12,
-  "completed_image_conditions": 3,
+  "completed_image_conditions": 4,
   "records": [
     {
       "id": "right_header-00",
@@ -78,6 +78,19 @@
       "error": false,
       "seconds": 59.0325,
       "generated_tokens": 217,
+      "generation_cap_reached": false
+    },
+    {
+      "id": "footer_box-00",
+      "dataset": "bank",
+      "layout": "footer_box",
+      "condition": "clean",
+      "method": "paddlevl_ocr",
+      "correct": true,
+      "emitted": true,
+      "error": false,
+      "seconds": 196.9851,
+      "generated_tokens": 230,
       "generation_cap_reached": false
     }
   ]

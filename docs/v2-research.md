@@ -132,3 +132,17 @@ A separate diagnostic supplies the four predefined synthetic field-region bounds
 Total: 11/12 correct, 1 abstention, zero wrong emitted, zero execution errors. Recognition on a supplied field region is much simpler than whole-page extraction; it cannot establish field localization, production bank accuracy, or the robustness of automatic crop selection. This intentionally small diagnostic motivates a larger real-financial oracle token test; it does not replace the full-page pilot. Reproduce: `python scripts/paddle_oracle_crop.py --root /path/to/PaddleOCR-VL-1.8_infer --output results/paddlevl_oracle_crop.json`.
 
 Whole-page pilot progress: 3 of 12 intended image conditions have actually completed, all three from the same right-header fixture (clean, blur, low-resolution), all exact closing balances. The observed times are 266.33s, 207.77s and 59.03s, respectively. All generation caps were unhit and no errors were reported. Remaining layout families are not yet scored; do not convert this partial result to an accuracy claim.
+
+
+### Real-financial VLM recognition protocol (active)
+
+On the original 30 preselected U.S. Treasury report pages, a fixed selection rule takes up to two evenly spaced comma-grouped numeric words per page, using the native word boxes for **oracle localization**. Five pages had no eligible numeric words; the selected set is 50 numeric tokens across 25 source pages. Each crop is obtained after whole-page rendering/degradation, padded and upscaled by a fixed policy, with the same pixels given to Tesseract (single-line mode) and the actual local PaddleOCR-VL model. There are 100 intended model forward calls and 100 paired OCR comparisons (200 outcome records). Token strings are exact signed native-PDF text references, not independently audited financial fields. These are genuine published financial-document pages, not synthetic content, but the token locations are supplied to each system. The result is not end-to-end extraction.
+
+The experiment saves checkpointed outcomes during execution. No final comparison is claimed yet. Its source is `scripts/treasury_vlm_crop.py`; preselected URLs/digests and page choices are inherited from `treasury_ocr.py`. Final scores and page-cluster bootstrap comparisons will be published when all outcomes finish.
+
+### Evidence explorer
+
+The local research explorer now presents the v2 measured JSON outputs, including the external Treasury numeric-text results, real FinQA retrieval, synthetic closing-balance comparison, and explicitly labeled VLM partial/region statuses. The transaction evidence viewer remains unchanged. Run `python server.py` to inspect the cards locally.
+
+
+Current checked-in progress snapshots (not final metrics): full-page VLM pilot has 4/12 measured conditions; the larger real oracle-token run has 28/200 paired outcomes (14 actual VLM generations), no errors reported so far. The local explorer shows the execution status. No overall score will be advertised until the planned set is complete.

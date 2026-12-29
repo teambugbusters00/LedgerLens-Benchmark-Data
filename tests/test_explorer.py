@@ -17,3 +17,17 @@ class ExplorerTests(unittest.TestCase):
     def test_unknown(self):
         with self.assertRaises(urllib.error.HTTPError) as e:self.get('/api/page/bsb-001/99')
         self.assertEqual(e.exception.code,404)
+
+    def test_v2_results_are_measured(self):
+        d=json.loads(self.get('/api/results/finqa'))
+        self.assertEqual(d['test']['learned']['questions'],1147)
+        self.assertGreater(d['test']['learned']['gold_recall_at_5'],d['test']['bm25']['gold_recall_at_5'])
+        t=json.loads(self.get('/api/results/treasury'))
+        self.assertEqual(len(t['records']),180)
+        self.assertEqual(sum(r['error'] for r in t['records']),0)
+        v=json.loads(self.get('/api/results/vlm-pilot'))
+        self.assertLessEqual(v['completed_image_conditions'],v['planned_image_conditions'])
+        self.assertIn(v['status'],['partial_running','completed','completed_with_errors'])
+
+    def test_v2_home(self):
+        self.assertIn(b'EXPANDED RESEARCH',self.get('/'))
