@@ -1,0 +1,1567 @@
+{
+  "note": "CORD v2 official test, fixed OCR preprocessing from bank probe. Ground-truth total amount only; token presence is not extraction accuracy. Locale-normalization heuristics and total-label rules are limited, English OCR on Indonesian receipts. No receipt text or images published.",
+  "summary": {
+    "raw": {
+      "labeled": 95,
+      "total_seen": 41,
+      "emitted": 37,
+      "correct": 22,
+      "wrong": 15,
+      "abstained": 58,
+      "accuracy_all": 0.23157894736842105,
+      "precision_emitted": 0.5945945945945946
+    },
+    "restored": {
+      "labeled": 95,
+      "total_seen": 44,
+      "emitted": 40,
+      "correct": 24,
+      "wrong": 16,
+      "abstained": 55,
+      "accuracy_all": 0.25263157894736843,
+      "precision_emitted": 0.6
+    }
+  },
+  "examples": [
+    {
+      "id": 0,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.454
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.316
+      }
+    },
+    {
+      "id": 1,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.458
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.233
+      }
+    },
+    {
+      "id": 2,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.354
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.334
+      }
+    },
+    {
+      "id": 3,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.365
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.295
+      }
+    },
+    {
+      "id": 4,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.201
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.335
+      }
+    },
+    {
+      "id": 5,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.287
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.307
+      }
+    },
+    {
+      "id": 6,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.332
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.251
+      }
+    },
+    {
+      "id": 7,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.174
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.291
+      }
+    },
+    {
+      "id": 8,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.213
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.413
+      }
+    },
+    {
+      "id": 9,
+      "labeled": false
+    },
+    {
+      "id": 10,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.273
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.31
+      }
+    },
+    {
+      "id": 11,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.204
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.515
+      }
+    },
+    {
+      "id": 12,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.172
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.25
+      }
+    },
+    {
+      "id": 13,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.227
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.396
+      }
+    },
+    {
+      "id": 14,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.466
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.517
+      }
+    },
+    {
+      "id": 15,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.235
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.25
+      }
+    },
+    {
+      "id": 16,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.364
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.433
+      }
+    },
+    {
+      "id": 17,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.31
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.361
+      }
+    },
+    {
+      "id": 18,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.149
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.215
+      }
+    },
+    {
+      "id": 19,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.165
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.152
+      }
+    },
+    {
+      "id": 20,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.247
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.282
+      }
+    },
+    {
+      "id": 21,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.448
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.715
+      }
+    },
+    {
+      "id": 22,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.259
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.203
+      }
+    },
+    {
+      "id": 23,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.226
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.289
+      }
+    },
+    {
+      "id": 24,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.482
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.207
+      }
+    },
+    {
+      "id": 25,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.462
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.288
+      }
+    },
+    {
+      "id": 26,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.274
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.439
+      }
+    },
+    {
+      "id": 27,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.342
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.271
+      }
+    },
+    {
+      "id": 28,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.373
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.396
+      }
+    },
+    {
+      "id": 29,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.438
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.477
+      }
+    },
+    {
+      "id": 30,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.239
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.223
+      }
+    },
+    {
+      "id": 31,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.329
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.288
+      }
+    },
+    {
+      "id": 32,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.319
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.394
+      }
+    },
+    {
+      "id": 33,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.249
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.326
+      }
+    },
+    {
+      "id": 34,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.173
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.205
+      }
+    },
+    {
+      "id": 35,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.337
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.271
+      }
+    },
+    {
+      "id": 36,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.47
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.345
+      }
+    },
+    {
+      "id": 37,
+      "labeled": false
+    },
+    {
+      "id": 38,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.207
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.299
+      }
+    },
+    {
+      "id": 39,
+      "labeled": false
+    },
+    {
+      "id": 40,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.245
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.177
+      }
+    },
+    {
+      "id": 41,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.302
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.387
+      }
+    },
+    {
+      "id": 42,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.218
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.32
+      }
+    },
+    {
+      "id": 43,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.276
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.374
+      }
+    },
+    {
+      "id": 44,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.29
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.251
+      }
+    },
+    {
+      "id": 45,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.306
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.269
+      }
+    },
+    {
+      "id": 46,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.312
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.246
+      }
+    },
+    {
+      "id": 47,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.4
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.306
+      }
+    },
+    {
+      "id": 48,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.281
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.255
+      }
+    },
+    {
+      "id": 49,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.144
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.27
+      }
+    },
+    {
+      "id": 50,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.395
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.668
+      }
+    },
+    {
+      "id": 51,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.304
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.336
+      }
+    },
+    {
+      "id": 52,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.269
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.274
+      }
+    },
+    {
+      "id": 53,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.41
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.345
+      }
+    },
+    {
+      "id": 54,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.324
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.237
+      }
+    },
+    {
+      "id": 55,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.292
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.197
+      }
+    },
+    {
+      "id": 56,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.397
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.429
+      }
+    },
+    {
+      "id": 57,
+      "labeled": false
+    },
+    {
+      "id": 58,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.3
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.318
+      }
+    },
+    {
+      "id": 59,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.671
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 1.196
+      }
+    },
+    {
+      "id": 60,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.52
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.549
+      }
+    },
+    {
+      "id": 61,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.337
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.393
+      }
+    },
+    {
+      "id": 62,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.266
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.276
+      }
+    },
+    {
+      "id": 63,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.254
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.231
+      }
+    },
+    {
+      "id": 64,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.24
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.401
+      }
+    },
+    {
+      "id": 65,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.375
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.389
+      }
+    },
+    {
+      "id": 66,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.277
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.433
+      }
+    },
+    {
+      "id": 67,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.165
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.277
+      }
+    },
+    {
+      "id": 68,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.199
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.2
+      }
+    },
+    {
+      "id": 69,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.404
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.354
+      }
+    },
+    {
+      "id": 70,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.65
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.957
+      }
+    },
+    {
+      "id": 71,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.212
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.256
+      }
+    },
+    {
+      "id": 72,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.516
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.491
+      }
+    },
+    {
+      "id": 73,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.353
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.471
+      }
+    },
+    {
+      "id": 74,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.929
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.579
+      }
+    },
+    {
+      "id": 75,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.252
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.29
+      }
+    },
+    {
+      "id": 76,
+      "labeled": false
+    },
+    {
+      "id": 77,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.403
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.631
+      }
+    },
+    {
+      "id": 78,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.697
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.411
+      }
+    },
+    {
+      "id": 79,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.284
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.333
+      }
+    },
+    {
+      "id": 80,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.206
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.195
+      }
+    },
+    {
+      "id": 81,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.261
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.373
+      }
+    },
+    {
+      "id": 82,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.486
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.509
+      }
+    },
+    {
+      "id": 83,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.23
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.196
+      }
+    },
+    {
+      "id": 84,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.551
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.537
+      }
+    },
+    {
+      "id": 85,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.589
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.7
+      }
+    },
+    {
+      "id": 86,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.358
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.305
+      }
+    },
+    {
+      "id": 87,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.299
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.265
+      }
+    },
+    {
+      "id": 88,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.314
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.339
+      }
+    },
+    {
+      "id": 89,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.396
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.528
+      }
+    },
+    {
+      "id": 90,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.668
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.66
+      }
+    },
+    {
+      "id": 91,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.206
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.288
+      }
+    },
+    {
+      "id": 92,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.207
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.272
+      }
+    },
+    {
+      "id": 93,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.331
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.312
+      }
+    },
+    {
+      "id": 94,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.599
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.907
+      }
+    },
+    {
+      "id": 95,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.219
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.297
+      }
+    },
+    {
+      "id": 96,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.247
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.401
+      }
+    },
+    {
+      "id": 97,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.304
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.287
+      }
+    },
+    {
+      "id": 98,
+      "labeled": true,
+      "raw": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.645
+      },
+      "restored": {
+        "total_seen": false,
+        "emitted": true,
+        "correct": false,
+        "elapsed_s": 0.694
+      }
+    },
+    {
+      "id": 99,
+      "labeled": true,
+      "raw": {
+        "total_seen": true,
+        "emitted": false,
+        "correct": false,
+        "elapsed_s": 0.481
+      },
+      "restored": {
+        "total_seen": true,
+        "emitted": true,
+        "correct": true,
+        "elapsed_s": 0.46
+      }
+    }
+  ]
+}
