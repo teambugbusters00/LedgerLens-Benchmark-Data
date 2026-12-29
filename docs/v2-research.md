@@ -117,3 +117,18 @@ Clean RapidOCR per-report recall: 97.19% (2002), 98.69% (2015), 99.02% (2024). C
 Reproduce with the three pinned official PDFs in a local folder and the RapidOCR CPU dependency set plus PyMuPDF and Tesseract: `python scripts/treasury_ocr.py --root /path/to/treasury --workers 2 --output results/treasury_ocr.json`. Output includes all paired per-page counts, per-report breakdown, digests, runtime and errors. No source document text or recalled values are republished.
 
 The long-running local PaddleOCR-VL runner writes a partial outcome after each image and supports `--resume` with strict checkpoint and configuration identity. This allows an interrupted run to continue from its actual prior results without inventing measurements.
+
+
+### Actual VLM oracle-region diagnostic (completed)
+
+A separate diagnostic supplies the four predefined synthetic field-region bounds to the model rather than asking it to locate the field across the page. The same official PaddleOCR-VL 0.9B checkpoint and local CPU Transformers backend ran 12 actual model generations (one document per layout, each with three image conditions).
+
+| Condition | Correct / 4 | Wrong emitted | Abstained |
+|---|---:|---:|---:|
+| Clean | 3 | 0 | 1 |
+| Blur | 4 | 0 | 0 |
+| Severe low resolution | 4 | 0 | 0 |
+
+Total: 11/12 correct, 1 abstention, zero wrong emitted, zero execution errors. Recognition on a supplied field region is much simpler than whole-page extraction; it cannot establish field localization, production bank accuracy, or the robustness of automatic crop selection. This intentionally small diagnostic motivates a larger real-financial oracle token test; it does not replace the full-page pilot. Reproduce: `python scripts/paddle_oracle_crop.py --root /path/to/PaddleOCR-VL-1.8_infer --output results/paddlevl_oracle_crop.json`.
+
+Whole-page pilot progress: 3 of 12 intended image conditions have actually completed, all three from the same right-header fixture (clean, blur, low-resolution), all exact closing balances. The observed times are 266.33s, 207.77s and 59.03s, respectively. All generation caps were unhit and no errors were reported. Remaining layout families are not yet scored; do not convert this partial result to an accuracy claim.

@@ -35,11 +35,11 @@
     "DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
     "DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
   },
-  "scope": "One measured full-page OCR example so far; synthetic challenge, not full-pilot accuracy. CPU timing is under concurrent benchmark load.",
+  "scope": "Partial whole-page synthetic diagnostic: one layout in three image conditions, not full-pilot accuracy. CPU timing under concurrent benchmark workload.",
   "note": "Synthetic controlled statement fixtures",
   "status": "partial_running",
   "planned_image_conditions": 12,
-  "completed_image_conditions": 1,
+  "completed_image_conditions": 3,
   "records": [
     {
       "id": "right_header-00",
@@ -52,6 +52,32 @@
       "error": false,
       "seconds": 266.3258,
       "generated_tokens": 231,
+      "generation_cap_reached": false
+    },
+    {
+      "id": "right_header-00",
+      "dataset": "bank",
+      "layout": "right_header",
+      "condition": "blur",
+      "method": "paddlevl_ocr",
+      "correct": true,
+      "emitted": true,
+      "error": false,
+      "seconds": 207.7662,
+      "generated_tokens": 219,
+      "generation_cap_reached": false
+    },
+    {
+      "id": "right_header-00",
+      "dataset": "bank",
+      "layout": "right_header",
+      "condition": "lowres_jpeg",
+      "method": "paddlevl_ocr",
+      "correct": true,
+      "emitted": true,
+      "error": false,
+      "seconds": 59.0325,
+      "generated_tokens": 217,
       "generation_cap_reached": false
     }
   ]
