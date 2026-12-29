@@ -1,0 +1,58 @@
+{
+  "model": "PaddleOCR-VL-1.8-0.9B",
+  "source": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PaddleOCR-VL-1.8_infer.tar",
+  "archive_sha256": "d005ad7aa332788b8d0b8ca9bba3a65d026f0a201abb8caf95f6a3dd2abea7b3",
+  "checkpoint_sha256": {
+    "added_tokens.json": "d6c4f5455c5a5f4fe27fc12fcb48e1823829ace3cf43c64fd9f08199e0c91a73",
+    "chat_template.jinja": "2f27812dab7f333e471884e0c803d807f11953d5453140dfb1aaba234f872bc8",
+    "config.json": "42782b69dc7472529b587092206886bee34a46dfa20f26310d66a2d9e66090d8",
+    "generation_config.json": "f688e88f7f102d267e2d4b774b521f019f92ad279ad4b9cfbf7d1fd9f6abd28c",
+    "model.safetensors": "f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61",
+    "preprocessor_config.json": "111872ab1e8bb7fd040ac5087bfced7ab8f011f02139b088cba294964c3b1d0e",
+    "processor_config.json": "1568858960a9760c54431dae693a6152e601ff55cdf6d2eab97a4a99958faea0",
+    "special_tokens_map.json": "215bf3a1b155fafe3497f8790bedf280af92d29c2f0286c2f87a5c78baff8f7c",
+    "tokenizer.json": "c8a215a59183d0d0781adc33bacd3ce6162716f7fd568fb30234a74d69803a7d",
+    "tokenizer.model": "34ef7db83df785924fb83d7b887b6e822a031c56e15cff40aaf9b982988180df",
+    "tokenizer_config.json": "60a639c9e6933f4b4f14fa53a57bc15eb3d14ea6909637577582c27975d37c23"
+  },
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "threads": 3,
+  "torch": "2.9.1+cpu",
+  "transformers": "5.25.0",
+  "Pillow": "13.0.0",
+  "load_seconds": 26.341,
+  "dataset": "bank",
+  "seed": 20261230,
+  "conditions": [
+    "clean",
+    "blur",
+    "lowres_jpeg"
+  ],
+  "per_layout": 1,
+  "max_new_tokens": 512,
+  "font_sha256": {
+    "DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+  },
+  "scope": "One measured full-page OCR example so far; synthetic challenge, not full-pilot accuracy. CPU timing is under concurrent benchmark load.",
+  "note": "Synthetic controlled statement fixtures",
+  "status": "partial_running",
+  "planned_image_conditions": 12,
+  "completed_image_conditions": 1,
+  "records": [
+    {
+      "id": "right_header-00",
+      "dataset": "bank",
+      "layout": "right_header",
+      "condition": "clean",
+      "method": "paddlevl_ocr",
+      "correct": true,
+      "emitted": true,
+      "error": false,
+      "seconds": 266.3258,
+      "generated_tokens": 231,
+      "generation_cap_reached": false
+    }
+  ]
+}

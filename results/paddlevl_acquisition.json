@@ -1,5 +1,5 @@
 {
-  "status": "weights_acquired_and_loaded_in_transformers_forward_pending",
+  "status": "weights_acquired_and_loaded_actual_forward_confirmed",
   "publisher_archive": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PaddleOCR-VL-1.8_infer.tar",
   "archive_bytes": 1930455040,
   "publisher_header_md5": "4e62469079a494feef6912fd482c0d1e",
@@ -33,11 +33,19 @@
     "threads": 3,
     "checkpoint_tensors_loaded": 608,
     "load_seconds": 26.341,
-    "completed_forward_pass": false,
+    "completed_forward_pass": true,
     "warnings": [
       "Unrecognized rope config key mrope_section",
       "Checkpoint embed and lm_head tensors differ; native Transformer loader retained both rather than tying"
-    ]
+    ],
+    "first_forward": {
+      "synthetic_case": "right_header-00",
+      "condition": "clean",
+      "seconds": 266.3258,
+      "generated_tokens": 231,
+      "correct": true,
+      "error": false
+    }
   },
-  "note": "No VLM inference score is available in this acquisition checkpoint."
+  "note": "One measured whole-page example at this checkpoint; no full-pilot accuracy claim."
 }
