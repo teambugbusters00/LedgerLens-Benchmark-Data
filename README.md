@@ -48,3 +48,5 @@ The full anonymized PAYSLIPS and public FinQA splits are redistributed as `datas
 ## V2 research checkpoint
 
 - `python scripts/finqa_retrieval.py`: full public FinQA split, 6,251 train / 883 development / 1,147 test questions; source PDF-page IDs do not cross splits. Learned evidence ranking improves macro gold-row recall@5 **80.77% → 89.14%** (+8.37 percentage points, page-cluster bootstrap 95% CI +6.38 to +10.51 points); this is evidence retrieval, not answer accuracy. See `results/finqa_retrieval.json` for the full measured comparison. No VLM inference result is available yet.
+
+The v2 controlled layout challenge is now measured on 48 independent synthetic fixtures (144 image conditions, 432 outcome flags). See [V2 report](docs/v2-research.md) and `results/visual_bank_ocr.json`. The shared local VLM harness is implemented, with real model inference blocked pending permitted checkpoint access; no invented scores.
