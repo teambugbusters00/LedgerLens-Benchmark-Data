@@ -44,3 +44,7 @@ Open http://127.0.0.1:8080. Select any published synthetic statement, select a d
 - `python scripts/payslip_selective.py`: separate 388/97 fit/validation split, untouched 126-page official test, threshold selection does not generalize well (test precision ~49%). Negative result retained.
 
 The full anonymized PAYSLIPS and public FinQA splits are redistributed as `datasets/payslips/data.zip` and `datasets/finqa/data.zip` with attribution. CORD originals and SEC archives can be downloaded from pinned verified sources; no private consumer records are mirrored. Both exact dataset archives were verified against their published SHA256 after GitHub upload.
+
+## V2 research checkpoint
+
+- `python scripts/finqa_retrieval.py`: full public FinQA split, 6,251 train / 883 development / 1,147 test questions; source PDF-page IDs do not cross splits. Learned evidence ranking improves macro gold-row recall@5 **80.77% → 89.14%** (+8.37 percentage points, page-cluster bootstrap 95% CI +6.38 to +10.51 points); this is evidence retrieval, not answer accuracy. See `results/finqa_retrieval.json` for the full measured comparison. No VLM inference result is available yet.

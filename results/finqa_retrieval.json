@@ -1,0 +1,97 @@
+{
+  "task": "retrieve annotated financial evidence rows, not answer generation or extraction",
+  "archive_sha256": "75d3cdc48591401665462a0a5bc03ac7aaecdc3ed9ea034ff8685bc7dd0668d5",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "split_counts": {
+    "train": 6251,
+    "dev": 883,
+    "test": 1147
+  },
+  "distinct_source_pdf_pages": {
+    "train": 2110,
+    "dev": 299,
+    "test": 380
+  },
+  "source_pdf_page_overlap": {
+    "train_dev": 0,
+    "train_test": 0,
+    "dev_test": 0
+  },
+  "missing_gold_candidate_ids": {
+    "train": 1,
+    "dev": 0,
+    "test": 0
+  },
+  "training_candidate_rows": 191354,
+  "positive_rows": 10691,
+  "development": {
+    "bm25": {
+      "questions": 883,
+      "gold_recall_at_5": 0.8210254543493503,
+      "all_evidence_at_5": 0.7021517553793885,
+      "mrr": 0.7328897827087314,
+      "hit_at_5": 0.9354473386183465
+    },
+    "ranker_candidates": [
+      {
+        "C": 0.1,
+        "questions": 883,
+        "gold_recall_at_5": 0.8904370921641589,
+        "all_evidence_at_5": 0.797281993204983,
+        "mrr": 0.8720253824444085,
+        "hit_at_5": 0.9694224235560589
+      },
+      {
+        "C": 1.0,
+        "questions": 883,
+        "gold_recall_at_5": 0.8913808445235398,
+        "all_evidence_at_5": 0.7995469988674971,
+        "mrr": 0.8742661610441904,
+        "hit_at_5": 0.9694224235560589
+      },
+      {
+        "C": 10.0,
+        "questions": 883,
+        "gold_recall_at_5": 0.8894933398047781,
+        "all_evidence_at_5": 0.797281993204983,
+        "mrr": 0.8729565231547112,
+        "hit_at_5": 0.9682899207248018
+      }
+    ]
+  },
+  "selected_C": 1.0,
+  "test": {
+    "bm25": {
+      "questions": 1147,
+      "gold_recall_at_5": 0.8076939843068875,
+      "all_evidence_at_5": 0.6931124673060157,
+      "mrr": 0.7277489215547965,
+      "hit_at_5": 0.9215344376634699
+    },
+    "learned": {
+      "questions": 1147,
+      "gold_recall_at_5": 0.8914123801220576,
+      "all_evidence_at_5": 0.7994768962510898,
+      "mrr": 0.8656307517194614,
+      "hit_at_5": 0.972101133391456
+    }
+  },
+  "paired_bootstrap_recall_at_5": {
+    "unit": "source PDF page",
+    "groups": 380,
+    "trials": 2000,
+    "mean_difference": 0.08371839581517002,
+    "ci95_percentile": [
+      0.06381353209857955,
+      0.10505304250347353
+    ]
+  },
+  "limitations": [
+    "Candidate rows from provided text and table representation, not native PDF OCR.",
+    "Document page disjointness does not imply issuer or year disjointness.",
+    "Coverage of evidence does not establish answer correctness.",
+    "Pretrained model comparisons are not part of this experiment."
+  ],
+  "elapsed_seconds": 12.307
+}
