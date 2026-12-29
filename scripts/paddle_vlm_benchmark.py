@@ -68,7 +68,7 @@ class LocalPaddleVL:
 
 
 def run(root,dataset,font_dir,cord,conditions=CONDITIONS,per_layout=None,max_new_tokens=512,
-        dtype="bfloat16",threads=4,stream=False):
+        dtype="bfloat16",threads=4,stream=False,output=None,resume=False):
     checkpoint=check_local_model(root)
     t=time.monotonic()
     model=LocalPaddleVL(root,dtype,threads)
@@ -87,12 +87,37 @@ def run(root,dataset,font_dir,cord,conditions=CONDITIONS,per_layout=None,max_new
     if stream:
         print(json.dumps({"meta":info}),flush=True)
     records=[]
+    if resume and output is not None and output.exists():
+        previous=json.loads(output.read_text())
+        keys=("model","archive_sha256","checkpoint_sha256","device","dtype","threads","torch","transformers","dataset","seed","conditions","per_layout","max_new_tokens","font_sha256")
+        if any(json.dumps(previous.get(k),sort_keys=True)!=json.dumps(info.get(k),sort_keys=True) for k in keys):
+            raise ValueError("Resume configuration mismatch")
+        records=previous["records"]
+    seen={(r["id"],r["condition"]) for r in records}
+    if len(seen)!=len(records):
+        raise ValueError("Duplicate prior outcomes")
+    planned=4*(per_layout or 12)*len(conditions) if dataset=="bank" else None
+    def save(status,elapsed):
+        result={**info,"status":status,"planned_image_conditions":planned,
+                "completed_image_conditions":len(records),"elapsed_seconds_this_run":elapsed,
+                "summary":summarize(records),"records":records}
+        if output is not None:
+            output.parent.mkdir(parents=True,exist_ok=True)
+            temp=output.with_suffix(output.suffix+".partial")
+            temp.write_text(json.dumps(result,indent=2)+"\n")
+            temp.replace(output)
+        return result
+    expected=set()
     start=time.monotonic()
     cases=bank_cases(font_dir) if dataset=="bank" else cord_cases(cord)
     for case in cases:
         if dataset=="bank" and per_layout is not None and int(case["id"].rsplit("-",1)[1])>=per_layout:
             continue
         for condition in conditions:
+            key=(case["id"],condition)
+            expected.add(key)
+            if key in seen:
+                continue
             begin=time.monotonic();n_tokens=0;truncated=False
             try:
                 text,n_tokens,truncated=model.recognize(transformed(case["image"],condition),max_new_tokens)
@@ -106,12 +131,16 @@ def run(root,dataset,font_dir,cord,conditions=CONDITIONS,per_layout=None,max_new
             row.pop("_prediction")
             row.update({"generated_tokens":n_tokens,"generation_cap_reached":truncated})
             records.append(row)
+            seen.add(key)
+            save("partial_running",round(time.monotonic()-start,2))
             if stream:
                 print(json.dumps({"records":[row]}),flush=True)
     duration=round(time.monotonic()-start,2)
     if stream:
         print(json.dumps({"elapsed_seconds":duration}),flush=True)
-    return {**info,"elapsed_seconds":duration,"summary":summarize(records),"records":records}
+    if seen!=expected or (planned is not None and len(records)!=planned):
+        return save("incomplete",duration)
+    return save("completed_with_errors" if any(r["error"] for r in records) else "completed",duration)
 
 
 def main():
@@ -126,11 +155,12 @@ def main():
     p.add_argument("--threads",type=int,default=4)
     p.add_argument("--dtype",choices=("bfloat16","float32"),default="bfloat16")
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--resume",action="store_true")
     a=p.parse_args()
-    result=run(a.root,a.dataset,a.font_dir,a.cord,a.conditions,a.per_layout,
-               a.max_new_tokens,a.dtype,a.threads,True)
-    a.output.parent.mkdir(parents=True,exist_ok=True)
-    a.output.write_text(json.dumps(result,indent=2)+"\n")
+    if a.output.exists() and not a.resume:
+        p.error("Output exists; choose a new path or use --resume.")
+    run(a.root,a.dataset,a.font_dir,a.cord,a.conditions,a.per_layout,
+        a.max_new_tokens,a.dtype,a.threads,True,a.output,a.resume)
 
 
 if __name__=="__main__":

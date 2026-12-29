@@ -131,6 +131,21 @@ def aggregate(rows):
     return result
 
 
+def by_document(rows):
+    groups=defaultdict(list)
+    for r in rows:
+        groups[(r["document"],r["condition"],r["method"])].append(r)
+    result=[]
+    for (document,condition,method),rr in sorted(groups.items()):
+        g=sum(r["reference_numeric_tokens"] for r in rr)
+        p=sum(r["predicted_numeric_tokens"] for r in rr)
+        m=sum(r["matched"] for r in rr)
+        result.append({"document":document,"condition":condition,"method":method,
+                       "pages":len(rr),"ref":g,"pred":p,"matched":m,
+                       "recall":m/g if g else None,"precision":m/p if p else None})
+    return result
+
+
 def run(root, workers=2,stream=False):
     import cv2
     import onnxruntime
@@ -155,7 +170,7 @@ def run(root, workers=2,stream=False):
         print(json.dumps({"elapsed_seconds":duration}),flush=True)
     return {**meta,"elapsed_seconds":duration,
             "scope":"Real published U.S. Treasury monthly reports; numeric text multiset proxy, not field or transaction extraction or scanned-original accuracy.",
-            "summary":aggregate(records),"records":records}
+            "summary":aggregate(records),"records":records,"per_document":by_document(records)}
 
 
 def main():

@@ -91,9 +91,29 @@ A full `--per-layout 12` execution covers all 48 synthetic pages; omit that opti
 
 ## External real public financial reports (source audit)
 
-Three original U.S. Treasury Monthly Treasury Statements from [the Treasury publication archive](https://fiscal.treasury.gov/accounting/monthly-treasury-statement/previous) were downloaded and digest-verified: [January 2002](https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0102.pdf) (32 pages), [March 2015](https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0315.pdf) (36), and [October 2024](https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts1024.pdf) (39). The overall source set is 107 pages. Ten evenly spaced pages from each original PDF, excluding the initial cover/index pages, form a pre-specified 30-page evaluation. It uses actual public government financial figures, not synthetic content, with controlled rendering/degradation and native PDF numeric-token multisets as a proxy, not hand-labeled financial cell values. The clean and low-resolution run compares Tesseract raw/restored and RapidOCR. Only source hashes, counts and numeric recovery summaries are retained. The complete measurements are pending in this checkpoint. `scripts/treasury_ocr.py` contains the pinned URLs/digests and executable experiment; source PDFs are not rehosted.
+Three original U.S. Treasury Monthly Treasury Statements from [the Treasury publication archive](https://fiscal.treasury.gov/accounting/monthly-treasury-statement/previous) were downloaded and digest-verified: [January 2002](https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0102.pdf) (32 pages), [March 2015](https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0315.pdf) (36), and [October 2024](https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts1024.pdf) (39). The overall source set is 107 pages. Ten evenly spaced pages from each original PDF, excluding the initial cover/index pages, form a pre-specified 30-page evaluation. It uses actual public government financial figures, not synthetic content, with controlled rendering/degradation and native PDF numeric-token multisets as a proxy, not hand-labeled financial cell values. The clean and low-resolution run compares Tesseract raw/restored and RapidOCR. Only source hashes, counts and numeric recovery summaries are retained. The complete measured results are below. `scripts/treasury_ocr.py` contains the pinned URLs/digests and executable experiment; source PDFs are not rehosted.
 
 
 ### First actual VLM execution (partial, not a score)
 
 The memory-efficient CPU backend generated **231 tokens in 266.33 seconds** on the first whole-page synthetic right-header statement and emitted the exact closing balance. No execution error, no generation cap reached. This is one image condition out of a fixed 12-condition pilot and does not establish overall accuracy, robustness or generalization. CPU timing was measured while other benchmark work was running. The full-page benchmark is computationally slow (the first observed forward took about 4.4 minutes). Current partial outcomes: `results/paddlevl_bank_pilot.json`; result status is explicitly partial, not completed. The prior no-score statements refer to earlier checkpoints.
+
+
+### Real Treasury document results (completed)
+
+All 30 pre-selected real financial report pages ran in both clean and deliberately severe low-resolution JPEG conditions for three OCR methods, producing 180 records with zero execution errors. The reference contains 5,700 numeric word tokens; matching is signed exact-string multiset equality after removing thousands separators, not a cell-level or semantic value test. It can include dates, page numbers and report totals. No manual independent ground truth or transaction accuracy is implied.
+
+| Condition | Method | Matched / 5,700 | Micro recall | Micro precision |
+|---|---|---:|---:|---:|
+| Clean | RapidOCR | 5,600 | 98.25% | 98.57% |
+| Clean | Tesseract raw | 4,596 | 80.63% | 81.93% |
+| Clean | Tesseract restored | 4,319 | 75.77% | 80.58% |
+| Severe low-res JPEG | RapidOCR | 131 | 2.30% | 24.76% |
+| Severe low-res JPEG | Tesseract raw | 14 | 0.25% | 33.33% |
+| Severe low-res JPEG | Tesseract restored | 174 | 3.05% | 38.41% |
+
+Clean RapidOCR per-report recall: 97.19% (2002), 98.69% (2015), 99.02% (2024). Clean Tesseract raw: 78.94%, 82.91%, 79.69%. The clean neural OCR improves over the simple OCR baselines on these selected real PDF renderings. But all systems fail under severe controlled downsampling; even the best low-res recall is just 3.05%. Clean recognition is not robustness, and low-quality inputs should be rejected for manual review. Only three source reports were evaluated and no population confidence interval is claimed. Original financial documents are digital PDFs rendered to images, not original customer scans.
+
+Reproduce with the three pinned official PDFs in a local folder and the RapidOCR CPU dependency set plus PyMuPDF and Tesseract: `python scripts/treasury_ocr.py --root /path/to/treasury --workers 2 --output results/treasury_ocr.json`. Output includes all paired per-page counts, per-report breakdown, digests, runtime and errors. No source document text or recalled values are republished.
+
+The long-running local PaddleOCR-VL runner writes a partial outcome after each image and supports `--resume` with strict checkpoint and configuration identity. This allows an interrupted run to continue from its actual prior results without inventing measurements.
