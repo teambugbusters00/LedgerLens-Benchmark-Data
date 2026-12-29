@@ -39,7 +39,7 @@
   "note": "Synthetic controlled statement fixtures",
   "status": "partial_running",
   "planned_image_conditions": 12,
-  "completed_image_conditions": 6,
+  "completed_image_conditions": 9,
   "records": [
     {
       "id": "right_header-00",
@@ -117,6 +117,45 @@
       "error": false,
       "seconds": 90.3293,
       "generated_tokens": 217,
+      "generation_cap_reached": false
+    },
+    {
+      "id": "side_summary-00",
+      "dataset": "bank",
+      "layout": "side_summary",
+      "condition": "clean",
+      "method": "paddlevl_ocr",
+      "correct": true,
+      "emitted": true,
+      "error": false,
+      "seconds": 226.9703,
+      "generated_tokens": 217,
+      "generation_cap_reached": false
+    },
+    {
+      "id": "side_summary-00",
+      "dataset": "bank",
+      "layout": "side_summary",
+      "condition": "blur",
+      "method": "paddlevl_ocr",
+      "correct": false,
+      "emitted": false,
+      "error": false,
+      "seconds": 177.0427,
+      "generated_tokens": 215,
+      "generation_cap_reached": false
+    },
+    {
+      "id": "side_summary-00",
+      "dataset": "bank",
+      "layout": "side_summary",
+      "condition": "lowres_jpeg",
+      "method": "paddlevl_ocr",
+      "correct": false,
+      "emitted": false,
+      "error": false,
+      "seconds": 90.4405,
+      "generated_tokens": 215,
       "generation_cap_reached": false
     }
   ]
