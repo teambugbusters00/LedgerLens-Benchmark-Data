@@ -1,0 +1,494 @@
+{
+  "note": "Native PDF token multiset is a proxy only; no row alignment or external ground truth. English-only OCR; mixed-language coverage limited. Regex includes some nonmonetary numeric strings. No model pipeline or loan decision accuracy inferred.",
+  "tesseract": "tesseract 5.5.0",
+  "summary": {
+    "clean": {
+      "pages": 17,
+      "native_tokens": 250,
+      "recognized_tokens": 248,
+      "matched": 246,
+      "recall": 0.984,
+      "precision": 0.9919354838709677,
+      "mean_seconds": 1.2873529411764704
+    },
+    "blurred": {
+      "pages": 17,
+      "native_tokens": 250,
+      "recognized_tokens": 121,
+      "matched": 83,
+      "recall": 0.332,
+      "precision": 0.6859504132231405,
+      "mean_seconds": 1.253235294117647
+    },
+    "low_res_jpeg": {
+      "pages": 17,
+      "native_tokens": 250,
+      "recognized_tokens": 47,
+      "matched": 14,
+      "recall": 0.056,
+      "precision": 0.2978723404255319,
+      "mean_seconds": 0.7625882352941177
+    }
+  },
+  "pages": [
+    {
+      "document": "bsb-001-statement",
+      "page": 1,
+      "condition": "clean",
+      "native_token_count": 4,
+      "ocr_token_count": 4,
+      "matches": 4,
+      "seconds": 1.119
+    },
+    {
+      "document": "bsb-001-statement",
+      "page": 1,
+      "condition": "blurred",
+      "native_token_count": 4,
+      "ocr_token_count": 4,
+      "matches": 4,
+      "seconds": 0.66
+    },
+    {
+      "document": "bsb-001-statement",
+      "page": 1,
+      "condition": "low_res_jpeg",
+      "native_token_count": 4,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 0.49
+    },
+    {
+      "document": "bsb-001-statement",
+      "page": 2,
+      "condition": "clean",
+      "native_token_count": 28,
+      "ocr_token_count": 28,
+      "matches": 28,
+      "seconds": 1.743
+    },
+    {
+      "document": "bsb-001-statement",
+      "page": 2,
+      "condition": "blurred",
+      "native_token_count": 28,
+      "ocr_token_count": 23,
+      "matches": 18,
+      "seconds": 1.224
+    },
+    {
+      "document": "bsb-001-statement",
+      "page": 2,
+      "condition": "low_res_jpeg",
+      "native_token_count": 28,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 1.087
+    },
+    {
+      "document": "bsb-001-statement",
+      "page": 3,
+      "condition": "clean",
+      "native_token_count": 0,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 2.082
+    },
+    {
+      "document": "bsb-001-statement",
+      "page": 3,
+      "condition": "blurred",
+      "native_token_count": 0,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 2.068
+    },
+    {
+      "document": "bsb-001-statement",
+      "page": 3,
+      "condition": "low_res_jpeg",
+      "native_token_count": 0,
+      "ocr_token_count": 2,
+      "matches": 0,
+      "seconds": 1.189
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 1,
+      "condition": "clean",
+      "native_token_count": 17,
+      "ocr_token_count": 17,
+      "matches": 17,
+      "seconds": 2.159
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 1,
+      "condition": "blurred",
+      "native_token_count": 17,
+      "ocr_token_count": 5,
+      "matches": 4,
+      "seconds": 2.996
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 1,
+      "condition": "low_res_jpeg",
+      "native_token_count": 17,
+      "ocr_token_count": 4,
+      "matches": 3,
+      "seconds": 1.283
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 2,
+      "condition": "clean",
+      "native_token_count": 0,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 2.686
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 2,
+      "condition": "blurred",
+      "native_token_count": 0,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 2.932
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 2,
+      "condition": "low_res_jpeg",
+      "native_token_count": 0,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 1.569
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 3,
+      "condition": "clean",
+      "native_token_count": 34,
+      "ocr_token_count": 34,
+      "matches": 34,
+      "seconds": 1.785
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 3,
+      "condition": "blurred",
+      "native_token_count": 34,
+      "ocr_token_count": 7,
+      "matches": 7,
+      "seconds": 1.565
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 3,
+      "condition": "low_res_jpeg",
+      "native_token_count": 34,
+      "ocr_token_count": 3,
+      "matches": 2,
+      "seconds": 1.041
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 4,
+      "condition": "clean",
+      "native_token_count": 0,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 0.316
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 4,
+      "condition": "blurred",
+      "native_token_count": 0,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 0.344
+    },
+    {
+      "document": "bsb-002-statement",
+      "page": 4,
+      "condition": "low_res_jpeg",
+      "native_token_count": 0,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 0.298
+    },
+    {
+      "document": "bsb-003-statement",
+      "page": 1,
+      "condition": "clean",
+      "native_token_count": 32,
+      "ocr_token_count": 31,
+      "matches": 31,
+      "seconds": 1.526
+    },
+    {
+      "document": "bsb-003-statement",
+      "page": 1,
+      "condition": "blurred",
+      "native_token_count": 32,
+      "ocr_token_count": 4,
+      "matches": 2,
+      "seconds": 1.592
+    },
+    {
+      "document": "bsb-003-statement",
+      "page": 1,
+      "condition": "low_res_jpeg",
+      "native_token_count": 32,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 1.261
+    },
+    {
+      "document": "bsb-003-statement",
+      "page": 2,
+      "condition": "clean",
+      "native_token_count": 4,
+      "ocr_token_count": 4,
+      "matches": 4,
+      "seconds": 0.409
+    },
+    {
+      "document": "bsb-003-statement",
+      "page": 2,
+      "condition": "blurred",
+      "native_token_count": 4,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 0.534
+    },
+    {
+      "document": "bsb-003-statement",
+      "page": 2,
+      "condition": "low_res_jpeg",
+      "native_token_count": 4,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 0.268
+    },
+    {
+      "document": "bsb-003-statement",
+      "page": 3,
+      "condition": "clean",
+      "native_token_count": 12,
+      "ocr_token_count": 11,
+      "matches": 11,
+      "seconds": 0.75
+    },
+    {
+      "document": "bsb-003-statement",
+      "page": 3,
+      "condition": "blurred",
+      "native_token_count": 12,
+      "ocr_token_count": 4,
+      "matches": 1,
+      "seconds": 0.714
+    },
+    {
+      "document": "bsb-003-statement",
+      "page": 3,
+      "condition": "low_res_jpeg",
+      "native_token_count": 12,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 0.391
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 1,
+      "condition": "clean",
+      "native_token_count": 6,
+      "ocr_token_count": 6,
+      "matches": 6,
+      "seconds": 0.798
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 1,
+      "condition": "blurred",
+      "native_token_count": 6,
+      "ocr_token_count": 4,
+      "matches": 3,
+      "seconds": 0.809
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 1,
+      "condition": "low_res_jpeg",
+      "native_token_count": 6,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 0.487
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 2,
+      "condition": "clean",
+      "native_token_count": 18,
+      "ocr_token_count": 18,
+      "matches": 18,
+      "seconds": 0.986
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 2,
+      "condition": "blurred",
+      "native_token_count": 18,
+      "ocr_token_count": 12,
+      "matches": 11,
+      "seconds": 0.879
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 2,
+      "condition": "low_res_jpeg",
+      "native_token_count": 18,
+      "ocr_token_count": 0,
+      "matches": 0,
+      "seconds": 0.666
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 3,
+      "condition": "clean",
+      "native_token_count": 16,
+      "ocr_token_count": 16,
+      "matches": 16,
+      "seconds": 1.043
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 3,
+      "condition": "blurred",
+      "native_token_count": 16,
+      "ocr_token_count": 9,
+      "matches": 9,
+      "seconds": 0.948
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 3,
+      "condition": "low_res_jpeg",
+      "native_token_count": 16,
+      "ocr_token_count": 1,
+      "matches": 0,
+      "seconds": 0.552
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 4,
+      "condition": "clean",
+      "native_token_count": 16,
+      "ocr_token_count": 16,
+      "matches": 16,
+      "seconds": 1.053
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 4,
+      "condition": "blurred",
+      "native_token_count": 16,
+      "ocr_token_count": 11,
+      "matches": 8,
+      "seconds": 1.004
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 4,
+      "condition": "low_res_jpeg",
+      "native_token_count": 16,
+      "ocr_token_count": 3,
+      "matches": 0,
+      "seconds": 0.475
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 5,
+      "condition": "clean",
+      "native_token_count": 8,
+      "ocr_token_count": 8,
+      "matches": 8,
+      "seconds": 1.222
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 5,
+      "condition": "blurred",
+      "native_token_count": 8,
+      "ocr_token_count": 5,
+      "matches": 4,
+      "seconds": 1.131
+    },
+    {
+      "document": "bsb-004-statement",
+      "page": 5,
+      "condition": "low_res_jpeg",
+      "native_token_count": 8,
+      "ocr_token_count": 1,
+      "matches": 0,
+      "seconds": 0.498
+    },
+    {
+      "document": "bsb-005-statement",
+      "page": 1,
+      "condition": "clean",
+      "native_token_count": 42,
+      "ocr_token_count": 42,
+      "matches": 41,
+      "seconds": 1.606
+    },
+    {
+      "document": "bsb-005-statement",
+      "page": 1,
+      "condition": "blurred",
+      "native_token_count": 42,
+      "ocr_token_count": 27,
+      "matches": 11,
+      "seconds": 1.402
+    },
+    {
+      "document": "bsb-005-statement",
+      "page": 1,
+      "condition": "low_res_jpeg",
+      "native_token_count": 42,
+      "ocr_token_count": 28,
+      "matches": 7,
+      "seconds": 1.016
+    },
+    {
+      "document": "bsb-005-statement",
+      "page": 2,
+      "condition": "clean",
+      "native_token_count": 13,
+      "ocr_token_count": 13,
+      "matches": 12,
+      "seconds": 0.602
+    },
+    {
+      "document": "bsb-005-statement",
+      "page": 2,
+      "condition": "blurred",
+      "native_token_count": 13,
+      "ocr_token_count": 6,
+      "matches": 1,
+      "seconds": 0.503
+    },
+    {
+      "document": "bsb-005-statement",
+      "page": 2,
+      "condition": "low_res_jpeg",
+      "native_token_count": 13,
+      "ocr_token_count": 5,
+      "matches": 2,
+      "seconds": 0.393
+    }
+  ]
+}
