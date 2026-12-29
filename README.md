@@ -55,7 +55,7 @@ The full anonymized PAYSLIPS and public FinQA splits are redistributed as `datas
 | [Treasury OCR](results/treasury_ocr.json) | RapidOCR 98.25% vs raw Tesseract 80.63% clean numeric-token recall; severe low-res all <4% | 30 selected real public financial report pages; native token proxy |
 | [Paddle VLM, oracle synthetic regions](results/paddlevl_oracle_crop.json) | 11/12 exact, one abstention, zero wrong | Known target-field crop, not localization |
 | [Paddle VLM, oracle real financial regions](results/treasury_vlm_crop.json) | Clean 50/50 vs Tesseract 45/50 (paired +10 pp, 95% CI +4 to +18); severe low-res both 0/50, Paddle 18 wrong emissions | 50 eligible native token crops from 25 real Treasury pages, 100 actual VLM generations |
-| [Paddle VLM, full-page pilot](results/paddlevl_bank_pilot.json) | 10/12 measured conditions; partial | Four fictional layouts; OCR prompt on entire image, not complete layout pipeline |
+| [Paddle VLM, full-page pilot](results/paddlevl_bank_pilot.json) | 10/12 exact, two abstentions, zero wrong outputs (all 12 conditions measured) | Four fictional layouts; OCR prompt on entire image, not complete layout pipeline |
 
 The actual official PaddleOCR-VL 0.9B weights were downloaded and hash-verified; the CPU Transformers backend ran actual inference. The full general-purpose VLM comparison is still blocked: prior SmolVLM/Donut weight access was denied, and the independent InternVL official source transfer was paused at 46,098,696 of 1,876,478,048 bytes because of slow throughput. No general-purpose VLM score is claimed. See [model provenance](models/README.md), [research report](docs/v2-research.md) and executable scripts for local acquisition, reproducibility and limitations.
 

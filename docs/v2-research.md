@@ -117,9 +117,17 @@ A paired experiment uses 50 comma-grouped numeric word crops selected determinis
 
 100 actual VLM generations and 100 OCR observations; zero execution errors. Clean paired accuracy gains +10 percentage points (2,000 source-page cluster bootstrap resamples, 95% CI +4 to +18 points, 25 clusters). Crucially, the neural VLM emitted 18 wrong values at extreme degradation, where Tesseract abstained on all 50. A correct-looking numeric output is not necessarily credible. This is a small oracle-region recognition study on public report renderings; it does not establish field localization, commercial bank performance, or generalization to original scans. Reproduce: `python scripts/treasury_vlm_crop.py --root /path/to/treasury --checkpoint /path/to/PaddleOCR-VL-1.8_infer --output results/treasury_vlm_crop.json`.
 
-## Whole-page VLM pilot (partial)
+## Whole-page VLM pilot (completed)
 
-10 of 12 planned image conditions have completed at this checkpoint. The benchmark runs one fixture from each of four controlled fictional bank-statement layouts on three image conditions, using a single-region OCR prompt over the full page. No overall accuracy until all conditions complete. See `results/paddlevl_bank_pilot.json`. Resume from the measured output with `--resume`; the runner validates checkpoint identity and planned image conditions.
+One preselected fictional statement per layout (right-header, footer-box, side-summary, split-columns) is tested under clean, blur and severe low-res JPEG conditions, for all 12 planned image conditions. This is a single-region OCR prompt over the full image, not the complete PaddleOCR layout pipeline. Exact closing balance parsing, abstention, wrong emissions, execution errors, latency and generation cap are tracked.
+
+| Condition | Exact / 4 | Wrong | Abstain | Mean VLM generation seconds |
+|---|---:|---:|---:|---:|
+| Clean | 4 | 0 | 0 | 225.30 |
+| Blur | 3 | 0 | 1 | 204.78 |
+| Severe low-res JPEG | 3 | 0 | 1 | 76.82 |
+
+Total **10/12 exact, 2 abstentions, zero wrong emissions and execution errors**. Both failures occurred on the side-summary layout, blurred and low-resolution. No generation cap reached. The whole-page run took 2,028.01 seconds (about 34 minutes, CPU shared with other benchmark tasks). It is a matched synthetic pilot of four layouts, not a full 48-document VLM comparison and not bank-wide accuracy. Oracle localization was separately tested above; its clean side-summary crop abstained while full-page recognition succeeded, illustrating that these are different tasks, not interchangeable scores. Use `python scripts/paddle_vlm_benchmark.py --root /path/to/PaddleOCR-VL-1.8_infer --dataset bank --per-layout 1 --dtype bfloat16 --threads 3 --output results/paddlevl_bank_pilot.json`; `--resume` validates the checkpoint and config before continuing. The same runner can scale to `--per-layout 12` when sufficient compute is available.
 
 ## Additional visual model comparison (not yet scored)
 
