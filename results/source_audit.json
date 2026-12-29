@@ -1,0 +1,63 @@
+{
+  "bankstatemently": [
+    {
+      "id": "bsb-001",
+      "sha256": "d3d5071b90a33272f31bab5c5660d78b2ae29d2c6e1720477f5e8b167f73e843",
+      "pages": 3,
+      "declared_rows": 12,
+      "country": "SG",
+      "language": "en",
+      "text_chars": 5020
+    },
+    {
+      "id": "bsb-002",
+      "sha256": "3700a073ac1262173cbabbd5667cd3a59e04cf0b14e3a865ae25ce21089ab97d",
+      "pages": 4,
+      "declared_rows": 15,
+      "country": "US",
+      "language": "en",
+      "text_chars": 9513
+    },
+    {
+      "id": "bsb-003",
+      "sha256": "4945bcda107e6d7845850e728b90c4dba1cb11de5a13356b0794df349e5527c2",
+      "pages": 3,
+      "declared_rows": 22,
+      "country": "NL",
+      "language": "nl",
+      "text_chars": 2804
+    },
+    {
+      "id": "bsb-004",
+      "sha256": "67a5b862696fc06e675db53867be6fcc71a4ecc13998193e8b45e2cd63371051",
+      "pages": 5,
+      "declared_rows": 25,
+      "country": "HK",
+      "language": "en",
+      "text_chars": 5477
+    },
+    {
+      "id": "bsb-005",
+      "sha256": "a5cc2a7d210bc657c55b44ac159c5d10b2d71553f3646ce17a64051f918fd960",
+      "pages": 2,
+      "declared_rows": 25,
+      "country": "CA",
+      "language": "fr",
+      "text_chars": 2322
+    }
+  ],
+  "finqa": {
+    "train": 6251,
+    "dev": 883,
+    "test": 1147
+  },
+  "payslips": {
+    "train": 485,
+    "test": 126
+  },
+  "revisions": {
+    "bankstatemently": "2d8d31d68dcedbf9028b87f6c7df286f53a6c7de",
+    "finqa": "0f16e2867befa6840783e58be38c9efb9229d742",
+    "payslips": "ec64d17fa94d876b1834760594340a058dac5106"
+  }
+}
