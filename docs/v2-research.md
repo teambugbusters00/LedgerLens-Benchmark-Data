@@ -146,3 +146,10 @@ The local research explorer now presents the v2 measured JSON outputs, including
 
 
 Current checked-in progress snapshots (not final metrics): full-page VLM pilot has 4/12 measured conditions; the larger real oracle-token run has 28/200 paired outcomes (14 actual VLM generations), no errors reported so far. The local explorer shows the execution status. No overall score will be advertised until the planned set is complete.
+
+
+### Independent general-purpose VLM source (acquisition only)
+
+The official [OpenGVLab ModelScope repository](https://www.modelscope.cn/models/OpenGVLab/InternVL3-1B-hf) was reachable and its publisher API returned exact git revision `567862f4e02d0229cbc04febd35f78b6a4cd97c9` and 1,876,478,048-byte safetensors file. It is the native Transformers variant of a different general-purpose image-text model, not a download mirror of earlier denied SmolVLM/Donut resources. Transfer from the official publisher is active but slow; no complete checkpoint digest, load or inference is claimed. Model card indicates MIT project with a Qwen-licensed component. No model weights are republished. The reproducible optional acquisition recipe is `scripts/fetch_internvl.py`; `scripts/internvl_benchmark.py` contains the paired general-model benchmark design matching the Paddle full-page pilot and the real Treasury oracle-token task. These adapters have been syntax-checked; actual InternVL inference awaits the official transfer.
+
+Current durable snapshots: the whole-page Paddle pilot has 6/12 measured conditions (two layout families, not an overall score), and the real-financial oracle crop run has 142/200 measured paired outcomes, explicitly marked partial. Both long CPU benchmark scripts support safe resume with strict configuration identity. The final report will separate completed comparisons from ongoing model runs.

@@ -1,0 +1,17 @@
+{
+  "mts0102.pdf": {
+    "url": "https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0102.pdf",
+    "sha256": "76762acaf94cc4cb9242b943ea84459b7e8b5f79ae593ea8d33afe40c7aa051d",
+    "pages": 32
+  },
+  "mts0315.pdf": {
+    "url": "https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0315.pdf",
+    "sha256": "8a5852fcba13469ddc4f0a93d00db14236c72cd374db75dbf47471e67c6a9aba",
+    "pages": 36
+  },
+  "mts1024.pdf": {
+    "url": "https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts1024.pdf",
+    "sha256": "9e29aad0dfd6623715fe9e22ef5d54242ee29a2495f669b0e5929e69f372e1e1",
+    "pages": 39
+  }
+}

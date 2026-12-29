@@ -120,7 +120,7 @@ def paired_bootstrap(records,trials=2000,seed=47):
     return out
 
 
-def run(root,checkpoint,stream=False,output=None):
+def run(root,checkpoint,stream=False,output=None,resume=False):
     weights=check_local_model(checkpoint)
     start=time.monotonic()
     model=LocalPaddleVL(checkpoint,"bfloat16",3)
@@ -134,6 +134,15 @@ def run(root,checkpoint,stream=False,output=None):
     if stream:
         print(json.dumps({"meta":info}),flush=True)
     records=[];cases=list(selected_cases(root));planned=len(cases)*len(CONDITIONS)*2
+    expected={(c['id'],cond,method) for c in cases for cond in CONDITIONS for method in ('tesseract_crop','paddlevl_crop')}
+    if resume and output is not None and output.exists():
+        previous=json.loads(output.read_text())
+        for k in ('model','weights_sha256','checkpoint_sha256','torch','transformers','sources','selection','conditions','max_new_tokens','scope'):
+            if json.dumps(previous.get(k),sort_keys=True)!=json.dumps(info.get(k),sort_keys=True):
+                raise ValueError('Resume configuration mismatch')
+        records=previous['records']
+    seen={(r['id'],r['condition'],r['method']) for r in records}
+    if len(seen)!=len(records) or seen-expected:raise ValueError('Invalid prior outcome records')
     start=time.monotonic()
     def finish(status):
         groups=defaultdict(list)
@@ -166,6 +175,8 @@ def run(root,checkpoint,stream=False,output=None):
         for condition in CONDITIONS:
             im=crop(case,condition)
             for method in ("tesseract_crop","paddlevl_crop"):
+                key=(case["id"],condition,method)
+                if key in seen:continue
                 t=time.monotonic();n=0;cap=False
                 try:
                     if method=="paddlevl_crop":
@@ -181,10 +192,11 @@ def run(root,checkpoint,stream=False,output=None):
                      "method":method,"correct":pred is not None and pred==case["gold"],
                      "emitted":pred is not None,"error":error,"seconds":round(time.monotonic()-t,4),
                      "generated_tokens":n,"generation_cap_reached":cap}
-                records.append(row)
+                records.append(row);seen.add(key)
                 if stream:
                     print(json.dumps({"records":[row]}),flush=True)
             finish("partial_running")
+    if seen!=expected:return finish("incomplete")
     return finish("completed_with_errors" if any(r["error"] for r in records) else "completed")
 
 
@@ -193,10 +205,11 @@ def main():
     p.add_argument("--root",type=Path,required=True)
     p.add_argument("--checkpoint",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--resume",action="store_true")
     a=p.parse_args()
-    if a.output.exists():
+    if a.output.exists() and not a.resume:
         p.error("Output already exists")
-    run(a.root,a.checkpoint,True,a.output)
+    run(a.root,a.checkpoint,True,a.output,a.resume)
 
 
 if __name__=="__main__":

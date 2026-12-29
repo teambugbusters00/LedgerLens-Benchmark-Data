@@ -1,0 +1,5 @@
+# Original U.S. Treasury financial reports
+
+Three [official Monthly Treasury Statements](https://fiscal.treasury.gov/accounting/monthly-treasury-statement/previous) were downloaded and locally SHA256-verified. The reports span January 2002, March 2015, and October 2024 (107 source pages). Source URLs and digests are in `sources.json`. Ten evenly spaced pages per report were selected for the paired numeric-token recovery task; a second model task uses up to two comma-grouped native numeric word crops per selected page. The latter has 50 eligible numeric words across 25 pages. This is actual published government financial statement content, rendered from original digital documents. Numeric text is a native-PDF reference proxy rather than independently annotated financial-value fields. Oracle token regions are given to the model in the crop task.
+
+The original PDFs are kept at their authoritative source rather than republished. Download only from the listed URLs when access is permitted, verify the recorded hashes, and place them in a local directory under their original names for `scripts/treasury_ocr.py` and `scripts/treasury_vlm_crop.py`.
