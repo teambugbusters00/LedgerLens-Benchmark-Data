@@ -1,0 +1,3615 @@
+{
+  "note": "Five external synthetic PDFs used to develop format-specific rules. Counts are metadata not labeled rows; coordinate verification means text exists at location, not correctness of role or amount; balance checks cover consecutive extracted rows only. No held-out-layout or ground-truth transaction accuracy claimed. Signed credit card values are retained without assuming economic direction. Partial totals are not lender-ready.",
+  "summary": {
+    "documents": 5,
+    "expected_rows_metadata": 99,
+    "parsed_candidates": 97,
+    "coordinate_checks": 255,
+    "coordinate_matches": 255,
+    "balance_transitions": 57,
+    "balance_matches": 57,
+    "requiring_review": 3
+  },
+  "documents": [
+    {
+      "document_id": "bsb-001",
+      "pdf_sha256": "d3d5071b90a33272f31bab5c5660d78b2ae29d2c6e1720477f5e8b167f73e843",
+      "expected_rows_metadata": 12,
+      "parsed_candidates": 11,
+      "coordinate_checks": 33,
+      "coordinate_matches": 33,
+      "balance_transitions": 10,
+      "balance_matches": 10,
+      "partial_group_sums": {
+        "one": {
+          "credit": "2002.15",
+          "debit": "2159.67"
+        }
+      },
+      "status": "review",
+      "issues": [
+        {
+          "reason": "upstream row-count mismatch; reconcile source before using aggregate"
+        }
+      ],
+      "skipped": [],
+      "rows": [
+        {
+          "date": "01/01/2025",
+          "amount": "1902.69",
+          "direction": "credit",
+          "balance": "17353.44",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                247.0,
+                80.032,
+                257.992
+              ],
+              "text": "01/01/2025"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                402.721,
+                247.0,
+                433.857,
+                257.992
+              ],
+              "text": "1,902.69"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                491.024,
+                247.0,
+                526.608,
+                257.992
+              ],
+              "text": "17,353.44"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "01/01/2025",
+          "amount": "70.64",
+          "direction": "debit",
+          "balance": "17282.80",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                288.2,
+                80.032,
+                299.192
+              ],
+              "text": "01/01/2025"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                331.396,
+                288.2,
+                351.412,
+                299.192
+              ],
+              "text": "70.64"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                491.024,
+                288.2,
+                526.608,
+                299.192
+              ],
+              "text": "17,282.80"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "01/01/2025",
+          "amount": "14.47",
+          "direction": "debit",
+          "balance": "17268.33",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                320.6,
+                80.032,
+                331.592
+              ],
+              "text": "01/01/2025"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                331.396,
+                320.6,
+                351.412,
+                331.592
+              ],
+              "text": "14.47"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                491.024,
+                320.6,
+                526.608,
+                331.592
+              ],
+              "text": "17,268.33"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "01/01/2025",
+          "amount": "69.63",
+          "direction": "credit",
+          "balance": "17337.96",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                361.8,
+                80.032,
+                372.792
+              ],
+              "text": "01/01/2025"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                413.841,
+                361.8,
+                433.857,
+                372.792
+              ],
+              "text": "69.63"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                491.024,
+                361.8,
+                526.608,
+                372.792
+              ],
+              "text": "17,337.96"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "12/01/2025",
+          "amount": "29.83",
+          "direction": "credit",
+          "balance": "17367.79",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                394.2,
+                80.032,
+                405.192
+              ],
+              "text": "12/01/2025"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                413.841,
+                394.2,
+                433.857,
+                405.192
+              ],
+              "text": "29.83"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                491.024,
+                394.2,
+                526.608,
+                405.192
+              ],
+              "text": "17,367.79"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "17/01/2025",
+          "amount": "528.75",
+          "direction": "debit",
+          "balance": "16839.04",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                444.2,
+                80.032,
+                455.192
+              ],
+              "text": "17/01/2025"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                326.948,
+                444.2,
+                351.412,
+                455.192
+              ],
+              "text": "528.75"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                491.024,
+                444.2,
+                526.608,
+                455.192
+              ],
+              "text": "16,839.04"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "26/01/2025",
+          "amount": "218.18",
+          "direction": "debit",
+          "balance": "16620.86",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                485.4,
+                80.032,
+                496.392
+              ],
+              "text": "26/01/2025"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                326.948,
+                485.4,
+                351.412,
+                496.392
+              ],
+              "text": "218.18"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                491.024,
+                485.4,
+                526.608,
+                496.392
+              ],
+              "text": "16,620.86"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "27/01/2025",
+          "amount": "45.89",
+          "direction": "debit",
+          "balance": "16574.97",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                517.8,
+                80.032,
+                528.792
+              ],
+              "text": "27/01/2025"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                331.396,
+                517.8,
+                351.412,
+                528.792
+              ],
+              "text": "45.89"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                491.024,
+                517.8,
+                526.608,
+                528.792
+              ],
+              "text": "16,574.97"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "28/01/2025",
+          "amount": "15.18",
+          "direction": "debit",
+          "balance": "16559.79",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                559.0,
+                80.032,
+                569.992
+              ],
+              "text": "28/01/2025"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                331.396,
+                559.0,
+                351.412,
+                569.992
+              ],
+              "text": "15.18"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                491.024,
+                559.0,
+                526.608,
+                569.992
+              ],
+              "text": "16,559.79"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "28/01/2025",
+          "amount": "36.29",
+          "direction": "debit",
+          "balance": "16523.50",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                600.2,
+                80.032,
+                611.192
+              ],
+              "text": "28/01/2025"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                331.396,
+                600.2,
+                351.412,
+                611.192
+              ],
+              "text": "36.29"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                491.024,
+                600.2,
+                526.608,
+                611.192
+              ],
+              "text": "16,523.50"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "30/01/2025",
+          "amount": "1230.27",
+          "direction": "debit",
+          "balance": "15293.23",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                632.6,
+                80.032,
+                643.592
+              ],
+              "text": "30/01/2025"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                320.276,
+                632.6,
+                351.412,
+                643.592
+              ],
+              "text": "1,230.27"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                491.024,
+                632.6,
+                526.608,
+                643.592
+              ],
+              "text": "15,293.23"
+            }
+          },
+          "account_group": "one"
+        }
+      ]
+    },
+    {
+      "document_id": "bsb-002",
+      "pdf_sha256": "3700a073ac1262173cbabbd5667cd3a59e04cf0b14e3a865ae25ce21089ab97d",
+      "expected_rows_metadata": 15,
+      "parsed_candidates": 15,
+      "coordinate_checks": 30,
+      "coordinate_matches": 30,
+      "balance_transitions": 0,
+      "balance_matches": 0,
+      "partial_group_sums": {},
+      "status": "review",
+      "issues": [
+        {
+          "index": 0,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 1,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 2,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 3,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 4,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 5,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 6,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 7,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 8,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 9,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 10,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 11,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 12,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 13,
+          "reason": "direction not established; signed source amount retained"
+        },
+        {
+          "index": 14,
+          "reason": "direction not established; signed source amount retained"
+        }
+      ],
+      "skipped": [],
+      "rows": [
+        {
+          "date": "09/01 09/01",
+          "amount": "531.56",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                167.7,
+                154.02,
+                177.3
+              ],
+              "text": "09/01 09/01"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                452.952,
+                167.7,
+                476.0,
+                177.3
+              ],
+              "text": "531.56"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/07 09/07",
+          "amount": "1124.43",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                209.3,
+                155.012,
+                218.9
+              ],
+              "text": "09/07 09/07"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                447.16,
+                209.3,
+                476.0,
+                218.9
+              ],
+              "text": "1,124.43"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/08 09/08",
+          "amount": "5.32",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                250.9,
+                155.628,
+                260.5
+              ],
+              "text": "09/08 09/08"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                460.912,
+                250.9,
+                476.0,
+                260.5
+              ],
+              "text": "5.32"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/10 09/10",
+          "amount": "293.13",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                282.1,
+                154.02,
+                291.7
+              ],
+              "text": "09/10 09/10"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                453.328,
+                282.1,
+                476.0,
+                291.7
+              ],
+              "text": "293.13"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/12 09/11",
+          "amount": "-13.84",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                323.7,
+                152.196,
+                333.3
+              ],
+              "text": "09/12 09/11"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                453.464,
+                323.7,
+                476.0,
+                333.3
+              ],
+              "text": "-13.84"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/13 09/13",
+          "amount": "1520.75",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                354.9,
+                153.244,
+                364.5
+              ],
+              "text": "09/13 09/13"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                446.128,
+                354.9,
+                476.0,
+                364.5
+              ],
+              "text": "1,520.75"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/13 09/13",
+          "amount": "28.13",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                386.1,
+                153.244,
+                395.7
+              ],
+              "text": "09/13 09/13"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                457.296,
+                386.1,
+                476.0,
+                395.7
+              ],
+              "text": "28.13"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/13 09/13",
+          "amount": "8.52",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                417.3,
+                153.244,
+                426.9
+              ],
+              "text": "09/13 09/13"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                460.352,
+                417.3,
+                476.0,
+                426.9
+              ],
+              "text": "8.52"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/17 09/17",
+          "amount": "1912.64",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                458.9,
+                153.188,
+                468.5
+              ],
+              "text": "09/17 09/17"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                447.424,
+                458.9,
+                476.0,
+                468.5
+              ],
+              "text": "1,912.64"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/21 09/21",
+          "amount": "1095.48",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                490.1,
+                153.364,
+                499.7
+              ],
+              "text": "09/21 09/21"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                445.088,
+                490.1,
+                476.0,
+                499.7
+              ],
+              "text": "1,095.48"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/23 09/23",
+          "amount": "30.21",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                521.3,
+                154.412,
+                530.9
+              ],
+              "text": "09/23 09/23"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                457.08,
+                521.3,
+                476.0,
+                530.9
+              ],
+              "text": "30.21"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/26 09/26",
+          "amount": "42.22",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                552.5,
+                154.588,
+                562.1
+              ],
+              "text": "09/26 09/26"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                455.952,
+                552.5,
+                476.0,
+                562.1
+              ],
+              "text": "42.22"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/26 09/26",
+          "amount": "5.08",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                583.7,
+                154.588,
+                593.3
+              ],
+              "text": "09/26 09/26"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                459.696,
+                583.7,
+                476.0,
+                593.3
+              ],
+              "text": "5.08"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/26 09/26",
+          "amount": "1065.49",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                614.9,
+                154.588,
+                624.5
+              ],
+              "text": "09/26 09/26"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                445.472,
+                614.9,
+                476.0,
+                624.5
+              ],
+              "text": "1,065.49"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09/28 09/28",
+          "amount": "36.47",
+          "direction": null,
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                646.1,
+                154.972,
+                655.7
+              ],
+              "text": "09/28 09/28"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                456.192,
+                646.1,
+                476.0,
+                655.7
+              ],
+              "text": "36.47"
+            }
+          },
+          "account_group": "one"
+        }
+      ]
+    },
+    {
+      "document_id": "bsb-003",
+      "pdf_sha256": "4945bcda107e6d7845850e728b90c4dba1cb11de5a13356b0794df349e5527c2",
+      "expected_rows_metadata": 22,
+      "parsed_candidates": 21,
+      "coordinate_checks": 42,
+      "coordinate_matches": 42,
+      "balance_transitions": 0,
+      "balance_matches": 0,
+      "partial_group_sums": {
+        "account-a": {
+          "credit": "5983.38",
+          "debit": "5230.29"
+        },
+        "account-b": {
+          "credit": "0",
+          "debit": "1378.73"
+        }
+      },
+      "status": "review",
+      "issues": [
+        {
+          "reason": "upstream row-count mismatch; reconcile source before using aggregate"
+        }
+      ],
+      "skipped": [],
+      "rows": [
+        {
+          "date": "1 mei",
+          "amount": "114.83",
+          "direction": "credit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                386.036,
+                58.0,
+                396.708
+              ],
+              "text": "1 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                521.28,
+                386.036,
+                543.28,
+                396.708
+              ],
+              "text": "114,83"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "2 mei",
+          "amount": "67.97",
+          "direction": "credit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                416.956,
+                58.0,
+                427.628
+              ],
+              "text": "2 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                525.28,
+                416.956,
+                543.28,
+                427.628
+              ],
+              "text": "67,97"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "7 mei",
+          "amount": "218.55",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                447.876,
+                58.0,
+                458.548
+              ],
+              "text": "7 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                518.616,
+                447.876,
+                543.28,
+                458.548
+              ],
+              "text": "-218,55"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "7 mei",
+          "amount": "14.57",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                478.796,
+                58.0,
+                489.468
+              ],
+              "text": "7 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                522.616,
+                478.796,
+                543.28,
+                489.468
+              ],
+              "text": "-14,57"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "8 mei",
+          "amount": "337.56",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                509.716,
+                58.0,
+                520.388
+              ],
+              "text": "8 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                518.616,
+                509.716,
+                543.28,
+                520.388
+              ],
+              "text": "-337,56"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "9 mei",
+          "amount": "5624.95",
+          "direction": "credit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                540.636,
+                58.0,
+                551.308
+              ],
+              "text": "9 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                515.28,
+                540.636,
+                543.28,
+                551.308
+              ],
+              "text": "5.624,95"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "10 mei",
+          "amount": "858.91",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                571.556,
+                62.0,
+                582.228
+              ],
+              "text": "10 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                518.616,
+                571.556,
+                543.28,
+                582.228
+              ],
+              "text": "-858,91"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "11 mei",
+          "amount": "138.59",
+          "direction": "credit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                602.476,
+                62.0,
+                613.148
+              ],
+              "text": "11 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                521.28,
+                602.476,
+                543.28,
+                613.148
+              ],
+              "text": "138,59"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "12 mei",
+          "amount": "6.90",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                633.396,
+                62.0,
+                644.068
+              ],
+              "text": "12 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                526.616,
+                633.396,
+                543.28,
+                644.068
+              ],
+              "text": "-6,90"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "15 mei",
+          "amount": "1450.77",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                664.316,
+                62.0,
+                674.988
+              ],
+              "text": "15 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                512.616,
+                664.316,
+                543.28,
+                674.988
+              ],
+              "text": "-1.450,77"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "15 mei",
+          "amount": "578.30",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                695.236,
+                62.0,
+                705.908
+              ],
+              "text": "15 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                518.616,
+                695.236,
+                543.28,
+                705.908
+              ],
+              "text": "-578,30"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "15 mei",
+          "amount": "392.08",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                726.156,
+                62.0,
+                736.828
+              ],
+              "text": "15 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                518.616,
+                726.156,
+                543.28,
+                736.828
+              ],
+              "text": "-392,08"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "21 mei",
+          "amount": "482.22",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                757.076,
+                62.0,
+                767.748
+              ],
+              "text": "21 mei"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                518.616,
+                757.076,
+                543.28,
+                767.748
+              ],
+              "text": "-482,22"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "22 mei",
+          "amount": "37.04",
+          "direction": "credit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                60.736,
+                62.0,
+                71.408
+              ],
+              "text": "22 mei"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                525.28,
+                60.736,
+                543.28,
+                71.408
+              ],
+              "text": "37,04"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "24 mei",
+          "amount": "890.43",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                91.656,
+                62.0,
+                102.328
+              ],
+              "text": "24 mei"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                518.616,
+                91.656,
+                543.28,
+                102.328
+              ],
+              "text": "-890,43"
+            }
+          },
+          "account_group": "account-a"
+        },
+        {
+          "date": "27 mei",
+          "amount": "338.26",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                111.436,
+                62.0,
+                122.108
+              ],
+              "text": "27 mei"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                518.616,
+                111.436,
+                543.28,
+                122.108
+              ],
+              "text": "-338,26"
+            }
+          },
+          "account_group": "account-b"
+        },
+        {
+          "date": "27 mei",
+          "amount": "183.45",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                142.356,
+                62.0,
+                153.028
+              ],
+              "text": "27 mei"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                518.616,
+                142.356,
+                543.28,
+                153.028
+              ],
+              "text": "-183,45"
+            }
+          },
+          "account_group": "account-b"
+        },
+        {
+          "date": "28 mei",
+          "amount": "156.96",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                173.276,
+                62.0,
+                183.948
+              ],
+              "text": "28 mei"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                518.616,
+                173.276,
+                543.28,
+                183.948
+              ],
+              "text": "-156,96"
+            }
+          },
+          "account_group": "account-b"
+        },
+        {
+          "date": "28 mei",
+          "amount": "592.96",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                204.196,
+                62.0,
+                214.868
+              ],
+              "text": "28 mei"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                518.616,
+                204.196,
+                543.28,
+                214.868
+              ],
+              "text": "-592,96"
+            }
+          },
+          "account_group": "account-b"
+        },
+        {
+          "date": "29 mei",
+          "amount": "15.29",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                235.116,
+                62.0,
+                245.788
+              ],
+              "text": "29 mei"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                522.616,
+                235.116,
+                543.28,
+                245.788
+              ],
+              "text": "-15,29"
+            }
+          },
+          "account_group": "account-b"
+        },
+        {
+          "date": "31 mei",
+          "amount": "91.81",
+          "direction": "debit",
+          "balance": null,
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                266.036,
+                62.0,
+                276.708
+              ],
+              "text": "31 mei"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                522.616,
+                266.036,
+                543.28,
+                276.708
+              ],
+              "text": "-91,81"
+            }
+          },
+          "account_group": "account-b"
+        }
+      ]
+    },
+    {
+      "document_id": "bsb-004",
+      "pdf_sha256": "67a5b862696fc06e675db53867be6fcc71a4ecc13998193e8b45e2cd63371051",
+      "expected_rows_metadata": 25,
+      "parsed_candidates": 25,
+      "coordinate_checks": 75,
+      "coordinate_matches": 75,
+      "balance_transitions": 23,
+      "balance_matches": 23,
+      "partial_group_sums": {
+        "hkd-current": {
+          "credit": "533.79",
+          "debit": "24749.67"
+        },
+        "usd-savings": {
+          "credit": "36131.03",
+          "debit": "15980.18"
+        }
+      },
+      "status": "internally_consistent_candidates_only",
+      "issues": [],
+      "skipped": [],
+      "rows": [
+        {
+          "date": "1 Sep",
+          "amount": "153.01",
+          "direction": "debit",
+          "balance": "42426.99",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                240.241,
+                58.664,
+                250.481
+              ],
+              "text": "1 Sep"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                383.546,
+                240.241,
+                405.002,
+                250.481
+              ],
+              "text": "153.01"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                514.152,
+                240.241,
+                549.28,
+                250.481
+              ],
+              "text": "42,426.99"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "2 Sep",
+          "amount": "1932.00",
+          "direction": "debit",
+          "balance": "40494.99",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                297.441,
+                60.048,
+                307.681
+              ],
+              "text": "2 Sep"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                374.906,
+                297.441,
+                405.002,
+                307.681
+              ],
+              "text": "1,932.00"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                513.568,
+                297.441,
+                549.28,
+                307.681
+              ],
+              "text": "40,494.99"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "3 Sep",
+          "amount": "292.69",
+          "direction": "debit",
+          "balance": "40202.30",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                344.401,
+                60.208,
+                354.641
+              ],
+              "text": "3 Sep"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                380.65,
+                344.401,
+                405.002,
+                354.641
+              ],
+              "text": "292.69"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                513.184,
+                344.401,
+                549.28,
+                354.641
+              ],
+              "text": "40,202.30"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "5 Sep",
+          "amount": "298.25",
+          "direction": "credit",
+          "balance": "40500.55",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                401.601,
+                60.112,
+                411.841
+              ],
+              "text": "5 Sep"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                308.822,
+                401.601,
+                332.862,
+                411.841
+              ],
+              "text": "298.25"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                513.224,
+                401.601,
+                549.28,
+                411.841
+              ],
+              "text": "40,500.55"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "6 Sep",
+          "amount": "1364.41",
+          "direction": "debit",
+          "balance": "39136.14",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                448.561,
+                60.376,
+                458.801
+              ],
+              "text": "6 Sep"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                377.434,
+                448.561,
+                405.002,
+                458.801
+              ],
+              "text": "1,364.41"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                517.096,
+                448.561,
+                549.28,
+                458.801
+              ],
+              "text": "39,136.14"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "7 Sep",
+          "amount": "392.44",
+          "direction": "debit",
+          "balance": "38743.70",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                505.761,
+                59.44,
+                516.001
+              ],
+              "text": "7 Sep"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                380.986,
+                505.761,
+                405.002,
+                516.001
+              ],
+              "text": "392.44"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                515.824,
+                505.761,
+                549.28,
+                516.001
+              ],
+              "text": "38,743.70"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "12 Sep",
+          "amount": "6510.43",
+          "direction": "debit",
+          "balance": "32233.27",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                552.721,
+                62.96,
+                562.961
+              ],
+              "text": "12 Sep"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                375.482,
+                552.721,
+                405.002,
+                562.961
+              ],
+              "text": "6,510.43"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                515.464,
+                552.721,
+                549.28,
+                562.961
+              ],
+              "text": "32,233.27"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "13 Sep",
+          "amount": "4771.08",
+          "direction": "debit",
+          "balance": "27462.19",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                599.681,
+                63.12,
+                609.921
+              ],
+              "text": "13 Sep"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                377.298,
+                599.681,
+                405.002,
+                609.921
+              ],
+              "text": "4,771.08"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                516.864,
+                599.681,
+                549.28,
+                609.921
+              ],
+              "text": "27,462.19"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "13 Sep",
+          "amount": "232.85",
+          "direction": "debit",
+          "balance": "27229.34",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                646.641,
+                63.12,
+                656.881
+              ],
+              "text": "13 Sep"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                381.25,
+                646.641,
+                405.002,
+                656.881
+              ],
+              "text": "232.85"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                515.776,
+                646.641,
+                549.28,
+                656.881
+              ],
+              "text": "27,229.34"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "14 Sep",
+          "amount": "181.62",
+          "direction": "debit",
+          "balance": "27047.72",
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                238.057,
+                63.0,
+                248.297
+              ],
+              "text": "14 Sep"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                383.874,
+                238.057,
+                405.002,
+                248.297
+              ],
+              "text": "181.62"
+            },
+            "balance": {
+              "page": 3,
+              "bbox": [
+                517.408,
+                238.057,
+                549.28,
+                248.297
+              ],
+              "text": "27,047.72"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "14 Sep",
+          "amount": "3554.02",
+          "direction": "debit",
+          "balance": "23493.70",
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                285.017,
+                63.0,
+                295.257
+              ],
+              "text": "14 Sep"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                374.41,
+                285.017,
+                405.002,
+                295.257
+              ],
+              "text": "3,554.02"
+            },
+            "balance": {
+              "page": 3,
+              "bbox": [
+                514.84,
+                285.017,
+                549.28,
+                295.257
+              ],
+              "text": "23,493.70"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "17 Sep",
+          "amount": "4728.04",
+          "direction": "debit",
+          "balance": "18765.66",
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                342.217,
+                62.352,
+                352.457
+              ],
+              "text": "17 Sep"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                375.266,
+                342.217,
+                405.002,
+                352.457
+              ],
+              "text": "4,728.04"
+            },
+            "balance": {
+              "page": 3,
+              "bbox": [
+                516.296,
+                342.217,
+                549.28,
+                352.457
+              ],
+              "text": "18,765.66"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "19 Sep",
+          "amount": "235.54",
+          "direction": "credit",
+          "balance": "19001.20",
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                389.177,
+                63.288,
+                399.417
+              ],
+              "text": "19 Sep"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                309.206,
+                389.177,
+                332.862,
+                399.417
+              ],
+              "text": "235.54"
+            },
+            "balance": {
+              "page": 3,
+              "bbox": [
+                515.888,
+                389.177,
+                549.28,
+                399.417
+              ],
+              "text": "19,001.20"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "19 Sep",
+          "amount": "263.97",
+          "direction": "debit",
+          "balance": "18737.23",
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                436.137,
+                63.288,
+                446.377
+              ],
+              "text": "19 Sep"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                381.538,
+                436.137,
+                405.002,
+                446.377
+              ],
+              "text": "263.97"
+            },
+            "balance": {
+              "page": 3,
+              "bbox": [
+                518.216,
+                436.137,
+                549.28,
+                446.377
+              ],
+              "text": "18,737.23"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "20 Sep",
+          "amount": "373.11",
+          "direction": "debit",
+          "balance": "18364.12",
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                483.097,
+                65.016,
+                493.337
+              ],
+              "text": "20 Sep"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                384.802,
+                483.097,
+                405.002,
+                493.337
+              ],
+              "text": "373.11"
+            },
+            "balance": {
+              "page": 3,
+              "bbox": [
+                517.256,
+                483.097,
+                549.28,
+                493.337
+              ],
+              "text": "18,364.12"
+            }
+          },
+          "account_group": "hkd-current"
+        },
+        {
+          "date": "20 Sep",
+          "amount": "181.04",
+          "direction": "debit",
+          "balance": "149818.96",
+          "evidence": {
+            "date": {
+              "page": 3,
+              "bbox": [
+                40.0,
+                655.289,
+                65.016,
+                665.529
+              ],
+              "text": "20 Sep"
+            },
+            "amount": {
+              "page": 3,
+              "bbox": [
+                383.53,
+                655.289,
+                405.002,
+                665.529
+              ],
+              "text": "181.04"
+            },
+            "balance": {
+              "page": 3,
+              "bbox": [
+                512.392,
+                655.289,
+                549.28,
+                665.529
+              ],
+              "text": "149,818.96"
+            }
+          },
+          "account_group": "usd-savings"
+        },
+        {
+          "date": "20 Sep",
+          "amount": "303.04",
+          "direction": "credit",
+          "balance": "150122.00",
+          "evidence": {
+            "date": {
+              "page": 4,
+              "bbox": [
+                40.0,
+                238.057,
+                65.016,
+                248.297
+              ],
+              "text": "20 Sep"
+            },
+            "amount": {
+              "page": 4,
+              "bbox": [
+                307.83,
+                238.057,
+                332.862,
+                248.297
+              ],
+              "text": "303.04"
+            },
+            "balance": {
+              "page": 4,
+              "bbox": [
+                511.856,
+                238.057,
+                549.28,
+                248.297
+              ],
+              "text": "150,122.00"
+            }
+          },
+          "account_group": "usd-savings"
+        },
+        {
+          "date": "21 Sep",
+          "amount": "11286.99",
+          "direction": "debit",
+          "balance": "138835.01",
+          "evidence": {
+            "date": {
+              "page": 4,
+              "bbox": [
+                40.0,
+                285.017,
+                62.96,
+                295.257
+              ],
+              "text": "21 Sep"
+            },
+            "amount": {
+              "page": 4,
+              "bbox": [
+                372.522,
+                285.017,
+                405.002,
+                295.257
+              ],
+              "text": "11,286.99"
+            },
+            "balance": {
+              "page": 4,
+              "bbox": [
+                512.352,
+                285.017,
+                549.28,
+                295.257
+              ],
+              "text": "138,835.01"
+            }
+          },
+          "account_group": "usd-savings"
+        },
+        {
+          "date": "22 Sep",
+          "amount": "219.06",
+          "direction": "debit",
+          "balance": "138615.95",
+          "evidence": {
+            "date": {
+              "page": 4,
+              "bbox": [
+                40.0,
+                331.977,
+                64.344,
+                342.217
+              ],
+              "text": "22 Sep"
+            },
+            "amount": {
+              "page": 4,
+              "bbox": [
+                381.858,
+                331.977,
+                405.002,
+                342.217
+              ],
+              "text": "219.06"
+            },
+            "balance": {
+              "page": 4,
+              "bbox": [
+                512.624,
+                331.977,
+                549.28,
+                342.217
+              ],
+              "text": "138,615.95"
+            }
+          },
+          "account_group": "usd-savings"
+        },
+        {
+          "date": "23 Sep",
+          "amount": "34690.79",
+          "direction": "credit",
+          "balance": "173306.74",
+          "evidence": {
+            "date": {
+              "page": 4,
+              "bbox": [
+                40.0,
+                389.177,
+                64.384,
+                399.417
+              ],
+              "text": "23 Sep"
+            },
+            "amount": {
+              "page": 4,
+              "bbox": [
+                298.014,
+                389.177,
+                332.862,
+                399.417
+              ],
+              "text": "34,690.79"
+            },
+            "balance": {
+              "page": 4,
+              "bbox": [
+                512.528,
+                389.177,
+                549.28,
+                399.417
+              ],
+              "text": "173,306.74"
+            }
+          },
+          "account_group": "usd-savings"
+        },
+        {
+          "date": "23 Sep",
+          "amount": "506.03",
+          "direction": "credit",
+          "balance": "173812.77",
+          "evidence": {
+            "date": {
+              "page": 4,
+              "bbox": [
+                40.0,
+                436.137,
+                64.384,
+                446.377
+              ],
+              "text": "23 Sep"
+            },
+            "amount": {
+              "page": 4,
+              "bbox": [
+                307.638,
+                436.137,
+                332.862,
+                446.377
+              ],
+              "text": "506.03"
+            },
+            "balance": {
+              "page": 4,
+              "bbox": [
+                515.408,
+                436.137,
+                549.28,
+                446.377
+              ],
+              "text": "173,812.77"
+            }
+          },
+          "account_group": "usd-savings"
+        },
+        {
+          "date": "24 Sep",
+          "amount": "3816.32",
+          "direction": "debit",
+          "balance": "169996.45",
+          "evidence": {
+            "date": {
+              "page": 4,
+              "bbox": [
+                40.0,
+                483.097,
+                64.208,
+                493.337
+              ],
+              "text": "24 Sep"
+            },
+            "amount": {
+              "page": 4,
+              "bbox": [
+                375.77,
+                483.097,
+                405.002,
+                493.337
+              ],
+              "text": "3,816.32"
+            },
+            "balance": {
+              "page": 4,
+              "bbox": [
+                510.688,
+                483.097,
+                549.28,
+                493.337
+              ],
+              "text": "169,996.45"
+            }
+          },
+          "account_group": "usd-savings"
+        },
+        {
+          "date": "27 Sep",
+          "amount": "346.92",
+          "direction": "debit",
+          "balance": "169649.53",
+          "evidence": {
+            "date": {
+              "page": 4,
+              "bbox": [
+                40.0,
+                540.297,
+                63.736,
+                550.537
+              ],
+              "text": "27 Sep"
+            },
+            "amount": {
+              "page": 4,
+              "bbox": [
+                380.698,
+                540.297,
+                405.002,
+                550.537
+              ],
+              "text": "346.92"
+            },
+            "balance": {
+              "page": 4,
+              "bbox": [
+                511.064,
+                540.297,
+                549.28,
+                550.537
+              ],
+              "text": "169,649.53"
+            }
+          },
+          "account_group": "usd-savings"
+        },
+        {
+          "date": "27 Sep",
+          "amount": "631.17",
+          "direction": "credit",
+          "balance": "170280.70",
+          "evidence": {
+            "date": {
+              "page": 4,
+              "bbox": [
+                40.0,
+                597.497,
+                63.736,
+                607.737
+              ],
+              "text": "27 Sep"
+            },
+            "amount": {
+              "page": 4,
+              "bbox": [
+                312.302,
+                597.497,
+                332.862,
+                607.737
+              ],
+              "text": "631.17"
+            },
+            "balance": {
+              "page": 4,
+              "bbox": [
+                511.816,
+                597.497,
+                549.28,
+                607.737
+              ],
+              "text": "170,280.70"
+            }
+          },
+          "account_group": "usd-savings"
+        },
+        {
+          "date": "30 Sep",
+          "amount": "129.85",
+          "direction": "debit",
+          "balance": "170150.85",
+          "evidence": {
+            "date": {
+              "page": 5,
+              "bbox": [
+                40.0,
+                238.057,
+                65.176,
+                248.297
+              ],
+              "text": "30 Sep"
+            },
+            "amount": {
+              "page": 5,
+              "bbox": [
+                382.474,
+                238.057,
+                405.002,
+                248.297
+              ],
+              "text": "129.85"
+            },
+            "balance": {
+              "page": 5,
+              "bbox": [
+                512.88,
+                238.057,
+                549.28,
+                248.297
+              ],
+              "text": "170,150.85"
+            }
+          },
+          "account_group": "usd-savings"
+        }
+      ]
+    },
+    {
+      "document_id": "bsb-005",
+      "pdf_sha256": "a5cc2a7d210bc657c55b44ac159c5d10b2d71553f3646ce17a64051f918fd960",
+      "expected_rows_metadata": 25,
+      "parsed_candidates": 25,
+      "coordinate_checks": 75,
+      "coordinate_matches": 75,
+      "balance_transitions": 24,
+      "balance_matches": 24,
+      "partial_group_sums": {
+        "one": {
+          "credit": "7269.81",
+          "debit": "6886.21"
+        }
+      },
+      "status": "internally_consistent_candidates_only",
+      "issues": [],
+      "skipped": [],
+      "rows": [
+        {
+          "date": "02 janv. 25",
+          "amount": "151.30",
+          "direction": "debit",
+          "balance": "10598.70",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                415.444,
+                92.8,
+                425.436
+              ],
+              "text": "02 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                314.8,
+                415.444,
+                343.6,
+                425.436
+              ],
+              "text": "151,30"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                513.2,
+                415.444,
+                556.4,
+                425.436
+              ],
+              "text": "10 598,70"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "02 janv. 25",
+          "amount": "10.33",
+          "direction": "credit",
+          "balance": "10609.03",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                431.234,
+                92.8,
+                441.226
+              ],
+              "text": "02 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                426.0,
+                431.234,
+                450.0,
+                441.226
+              ],
+              "text": "10,33"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                513.2,
+                431.234,
+                556.4,
+                441.226
+              ],
+              "text": "10 609,03"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "03 janv. 25",
+          "amount": "1200.45",
+          "direction": "debit",
+          "balance": "9408.58",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                447.024,
+                92.8,
+                457.016
+              ],
+              "text": "03 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                305.2,
+                447.024,
+                343.6,
+                457.016
+              ],
+              "text": "1 200,45"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                447.024,
+                556.4,
+                457.016
+              ],
+              "text": "9 408,58"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "06 janv. 25",
+          "amount": "101.15",
+          "direction": "credit",
+          "balance": "9509.73",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                462.814,
+                92.8,
+                472.806
+              ],
+              "text": "06 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                421.2,
+                462.814,
+                450.0,
+                472.806
+              ],
+              "text": "101,15"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                462.814,
+                556.4,
+                472.806
+              ],
+              "text": "9 509,73"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "06 janv. 25",
+          "amount": "29.69",
+          "direction": "debit",
+          "balance": "9480.04",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                478.604,
+                92.8,
+                488.596
+              ],
+              "text": "06 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                319.6,
+                478.604,
+                343.6,
+                488.596
+              ],
+              "text": "29,69"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                478.604,
+                556.4,
+                488.596
+              ],
+              "text": "9 480,04"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "06 janv. 25",
+          "amount": "541.27",
+          "direction": "debit",
+          "balance": "8938.77",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                494.394,
+                92.8,
+                504.386
+              ],
+              "text": "06 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                314.8,
+                494.394,
+                343.6,
+                504.386
+              ],
+              "text": "541,27"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                494.394,
+                556.4,
+                504.386
+              ],
+              "text": "8 938,77"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "07 janv. 25",
+          "amount": "712.20",
+          "direction": "debit",
+          "balance": "8226.57",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                510.184,
+                92.8,
+                520.176
+              ],
+              "text": "07 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                314.8,
+                510.184,
+                343.6,
+                520.176
+              ],
+              "text": "712,20"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                510.184,
+                556.4,
+                520.176
+              ],
+              "text": "8 226,57"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09 janv. 25",
+          "amount": "323.62",
+          "direction": "debit",
+          "balance": "7902.95",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                525.974,
+                92.8,
+                535.966
+              ],
+              "text": "09 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                314.8,
+                525.974,
+                343.6,
+                535.966
+              ],
+              "text": "323,62"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                525.974,
+                556.4,
+                535.966
+              ],
+              "text": "7 902,95"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "09 janv. 25",
+          "amount": "588.27",
+          "direction": "debit",
+          "balance": "7314.68",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                541.764,
+                92.8,
+                551.756
+              ],
+              "text": "09 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                314.8,
+                541.764,
+                343.6,
+                551.756
+              ],
+              "text": "588,27"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                541.764,
+                556.4,
+                551.756
+              ],
+              "text": "7 314,68"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "11 janv. 25",
+          "amount": "18.70",
+          "direction": "debit",
+          "balance": "7295.98",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                557.554,
+                92.8,
+                567.546
+              ],
+              "text": "11 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                319.6,
+                557.554,
+                343.6,
+                567.546
+              ],
+              "text": "18,70"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                557.554,
+                556.4,
+                567.546
+              ],
+              "text": "7 295,98"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "12 janv. 25",
+          "amount": "100.28",
+          "direction": "debit",
+          "balance": "7195.70",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                573.344,
+                92.8,
+                583.336
+              ],
+              "text": "12 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                314.8,
+                573.344,
+                343.6,
+                583.336
+              ],
+              "text": "100,28"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                573.344,
+                556.4,
+                583.336
+              ],
+              "text": "7 195,70"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "12 janv. 25",
+          "amount": "31.46",
+          "direction": "credit",
+          "balance": "7227.16",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                589.134,
+                92.8,
+                599.126
+              ],
+              "text": "12 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                426.0,
+                589.134,
+                450.0,
+                599.126
+              ],
+              "text": "31,46"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                589.134,
+                556.4,
+                599.126
+              ],
+              "text": "7 227,16"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "13 janv. 25",
+          "amount": "33.97",
+          "direction": "credit",
+          "balance": "7261.13",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                604.924,
+                92.8,
+                614.916
+              ],
+              "text": "13 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                426.0,
+                604.924,
+                450.0,
+                614.916
+              ],
+              "text": "33,97"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                604.924,
+                556.4,
+                614.916
+              ],
+              "text": "7 261,13"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "14 janv. 25",
+          "amount": "567.79",
+          "direction": "debit",
+          "balance": "6693.34",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                620.714,
+                92.8,
+                630.706
+              ],
+              "text": "14 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                314.8,
+                620.714,
+                343.6,
+                630.706
+              ],
+              "text": "567,79"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                620.714,
+                556.4,
+                630.706
+              ],
+              "text": "6 693,34"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "14 janv. 25",
+          "amount": "66.64",
+          "direction": "credit",
+          "balance": "6759.98",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                636.504,
+                92.8,
+                646.496
+              ],
+              "text": "14 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                426.0,
+                636.504,
+                450.0,
+                646.496
+              ],
+              "text": "66,64"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                636.504,
+                556.4,
+                646.496
+              ],
+              "text": "6 759,98"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "16 janv. 25",
+          "amount": "84.98",
+          "direction": "debit",
+          "balance": "6675.00",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                652.294,
+                92.8,
+                662.286
+              ],
+              "text": "16 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                319.6,
+                652.294,
+                343.6,
+                662.286
+              ],
+              "text": "84,98"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                652.294,
+                556.4,
+                662.286
+              ],
+              "text": "6 675,00"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "16 janv. 25",
+          "amount": "125.28",
+          "direction": "credit",
+          "balance": "6800.28",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                668.084,
+                92.8,
+                678.076
+              ],
+              "text": "16 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                421.2,
+                668.084,
+                450.0,
+                678.076
+              ],
+              "text": "125,28"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                668.084,
+                556.4,
+                678.076
+              ],
+              "text": "6 800,28"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "19 janv. 25",
+          "amount": "72.92",
+          "direction": "debit",
+          "balance": "6727.36",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                683.874,
+                92.8,
+                693.866
+              ],
+              "text": "19 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                319.6,
+                683.874,
+                343.6,
+                693.866
+              ],
+              "text": "72,92"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                518.0,
+                683.874,
+                556.4,
+                693.866
+              ],
+              "text": "6 727,36"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "20 janv. 25",
+          "amount": "6900.98",
+          "direction": "credit",
+          "balance": "13628.34",
+          "evidence": {
+            "date": {
+              "page": 1,
+              "bbox": [
+                40.0,
+                699.664,
+                92.8,
+                709.656
+              ],
+              "text": "20 janv. 25"
+            },
+            "amount": {
+              "page": 1,
+              "bbox": [
+                411.6,
+                699.664,
+                450.0,
+                709.656
+              ],
+              "text": "6 900,98"
+            },
+            "balance": {
+              "page": 1,
+              "bbox": [
+                513.2,
+                699.664,
+                556.4,
+                709.656
+              ],
+              "text": "13 628,34"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "21 janv. 25",
+          "amount": "1895.80",
+          "direction": "debit",
+          "balance": "11732.54",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                184.084,
+                92.8,
+                194.076
+              ],
+              "text": "21 janv. 25"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                305.2,
+                184.084,
+                343.6,
+                194.076
+              ],
+              "text": "1 895,80"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                513.2,
+                184.084,
+                556.4,
+                194.076
+              ],
+              "text": "11 732,54"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "23 janv. 25",
+          "amount": "88.96",
+          "direction": "debit",
+          "balance": "11643.58",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                199.874,
+                92.8,
+                209.866
+              ],
+              "text": "23 janv. 25"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                319.6,
+                199.874,
+                343.6,
+                209.866
+              ],
+              "text": "88,96"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                513.2,
+                199.874,
+                556.4,
+                209.866
+              ],
+              "text": "11 643,58"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "24 janv. 25",
+          "amount": "53.50",
+          "direction": "debit",
+          "balance": "11590.08",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                215.664,
+                92.8,
+                225.656
+              ],
+              "text": "24 janv. 25"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                319.6,
+                215.664,
+                343.6,
+                225.656
+              ],
+              "text": "53,50"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                513.2,
+                215.664,
+                556.4,
+                225.656
+              ],
+              "text": "11 590,08"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "25 janv. 25",
+          "amount": "17.26",
+          "direction": "debit",
+          "balance": "11572.82",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                231.454,
+                92.8,
+                241.446
+              ],
+              "text": "25 janv. 25"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                319.6,
+                231.454,
+                343.6,
+                241.446
+              ],
+              "text": "17,26"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                513.2,
+                231.454,
+                556.4,
+                241.446
+              ],
+              "text": "11 572,82"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "26 janv. 25",
+          "amount": "422.11",
+          "direction": "debit",
+          "balance": "11150.71",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                247.244,
+                92.8,
+                257.236
+              ],
+              "text": "26 janv. 25"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                314.8,
+                247.244,
+                343.6,
+                257.236
+              ],
+              "text": "422,11"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                513.2,
+                247.244,
+                556.4,
+                257.236
+              ],
+              "text": "11 150,71"
+            }
+          },
+          "account_group": "one"
+        },
+        {
+          "date": "26 janv. 25",
+          "amount": "17.11",
+          "direction": "debit",
+          "balance": "11133.60",
+          "evidence": {
+            "date": {
+              "page": 2,
+              "bbox": [
+                40.0,
+                263.034,
+                92.8,
+                273.026
+              ],
+              "text": "26 janv. 25"
+            },
+            "amount": {
+              "page": 2,
+              "bbox": [
+                319.6,
+                263.034,
+                343.6,
+                273.026
+              ],
+              "text": "17,11"
+            },
+            "balance": {
+              "page": 2,
+              "bbox": [
+                513.2,
+                263.034,
+                556.4,
+                273.026
+              ],
+              "text": "11 133,60"
+            }
+          },
+          "account_group": "one"
+        }
+      ]
+    }
+  ]
+}

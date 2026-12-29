@@ -1,2 +1,5 @@
 PyMuPDF==1.26.6
 Pillow==13.0.0
+numpy==2.3.5
+scikit-learn==1.8.0
+pyarrow==25.0.1

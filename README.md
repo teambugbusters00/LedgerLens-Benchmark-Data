@@ -14,14 +14,33 @@ python scripts/audit_sources.py
 python -m unittest discover -s tests
 ```
 
-The initial source audit validates upstream document hashes and counts. Five published synthetic bank PDFs (17 pages, 99 metadata-declared transactions), 611 annotated anonymized payslip pages (text/layout only) and 8,281 FinQA examples were acquired. Counts are **not model accuracy**. A preliminary Tesseract OCR corruption probe has been run (17 pages, three conditions); native text is a proxy, not transaction-level ground truth. Actual learned-model comparisons, held-out layout evaluation and evidence grounding remain future work. Redistributed synthetic bank PDFs are in `datasets/bankstatemently`; large or privacy-sensitive raw data uses pinned download instructions. Dataset folders retain attribution and licenses.
+The initial source audit validates upstream document hashes and counts. Five published synthetic bank PDFs (17 pages, 99 metadata-declared transactions), 611 annotated anonymized payslip pages (text/layout only) and 8,281 FinQA examples were acquired. Counts are **not model accuracy**. A preliminary Tesseract OCR corruption probe has been run (17 pages, three conditions); native text is a proxy, not transaction-level ground truth. Learned PAYSLIPS text/layout models and template-specific evidence extraction are now measured; held-out bank-layout and VLM evaluation remain future work. Redistributed synthetic bank PDFs are in `datasets/bankstatemently`; large or privacy-sensitive raw data uses pinned download instructions. Dataset folders retain attribution and licenses.
 
 Additional CORD test and SEC quarterly archives are pinned in `results/additional_sources.json`; FATURA was blocked by HTTP 403.
 
 Run the OCR probe with Tesseract 5 and Pillow installed: `python scripts/ocr_probe.py`. See `results/ocr_probe.json` for measured results.
 
-Kita API sample integration research and an independent readiness guard are documented in `docs/kita-public-research.md`; 24 offline regression tests pass.
+Kita API sample integration research and an independent readiness guard are documented in `docs/kita-public-research.md`; 33 offline regression tests pass.
 
 Paired OCR restoration: native-token recall improved from 33.2% to 75.6% (blur) and 5.6% to 61.6% (low-res JPEG), with no clean-recall improvement. CORD v2 official test (95 labeled receipts): exact total extraction improved from 22/95 to 24/95, with 15 vs 16 wrong emitted totals; both approaches need work. This is not production accuracy.
 
 See `docs/datasets.md` for licensing and scope, and `results/source_audit.json` for checksums and counts.
+
+## Run the research explorer
+
+```bash
+python -m pip install -r requirements.txt
+python server.py
+```
+
+Open http://127.0.0.1:8080. Select any published synthetic statement, select a date, amount or balance cell, and inspect the corresponding PDF position. The explorer is read-only and serves only the five benchmark documents.
+
+## Reproducible experiments
+
+- `python scripts/statement_benchmark.py`: 97 parsed candidates / 99 declared rows; 255/255 coordinate-text matches; 57/57 consecutive balance checks. Three documents still require review, including two count discrepancies and unresolved credit-card sign interpretation. Format-specific, not held-out generalization.
+- `python scripts/ocr_restore.py`: fixed image restoration comparison, native token proxy.
+- `python scripts/cord_receipts.py`: real 95 labeled receipt totals, weak fixed OCR extraction.
+- `python scripts/payslip_ner.py`: 485 train and 126 test annotated pages, 64,142 train tokens and 24,139 test tokens, zero document overlap. Exact span F1 0.429 → 0.489 with layout.
+- `python scripts/payslip_selective.py`: separate 388/97 fit/validation split, untouched 126-page official test, threshold selection does not generalize well (test precision ~49%). Negative result retained.
+
+The full anonymized PAYSLIPS and public FinQA splits are redistributed as `datasets/payslips/data.zip` and `datasets/finqa/data.zip` with attribution. CORD originals and SEC archives can be downloaded from pinned verified sources; no private consumer records are mirrored. Both exact dataset archives were verified against their published SHA256 after GitHub upload.
