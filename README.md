@@ -14,13 +14,13 @@ python scripts/audit_sources.py
 python -m unittest discover -s tests
 ```
 
-The initial source audit validates upstream document hashes and counts. Five published synthetic bank PDFs (17 pages, 99 metadata-declared transactions), 611 annotated anonymized payslip pages (text/layout only) and 8,281 FinQA examples were acquired. Counts are **not model accuracy**. A preliminary Tesseract OCR corruption probe has been run (17 pages, three conditions); native text is a proxy, not transaction-level ground truth. Learned PAYSLIPS text/layout models and template-specific evidence extraction are now measured; held-out bank-layout and VLM evaluation remain future work. Redistributed synthetic bank PDFs are in `datasets/bankstatemently`; large or privacy-sensitive raw data uses pinned download instructions. Dataset folders retain attribution and licenses.
+The initial source audit validates upstream document hashes and counts. Five published synthetic bank PDFs (17 pages, 99 metadata-declared transactions), 611 annotated anonymized payslip pages (text/layout only) and 8,281 FinQA examples were acquired. Counts are **not model accuracy**. A preliminary Tesseract OCR corruption probe has been run (17 pages, three conditions); native text is a proxy, not transaction-level ground truth. Learned PAYSLIPS text/layout models and template-specific evidence extraction are now measured; V2 evaluates additional controlled layouts, actual neural OCR and actual VLM inference. Redistributed synthetic bank PDFs are in `datasets/bankstatemently`; large or privacy-sensitive raw data uses pinned download instructions. Dataset folders retain attribution and licenses.
 
 Additional CORD test and SEC quarterly archives are pinned in `results/additional_sources.json`; FATURA was blocked by HTTP 403.
 
 Run the OCR probe with Tesseract 5 and Pillow installed: `python scripts/ocr_probe.py`. See `results/ocr_probe.json` for measured results.
 
-Kita API sample integration research and an independent readiness guard are documented in `docs/kita-public-research.md`; 33 offline regression tests pass.
+Kita API sample integration research and an independent readiness guard are documented in `docs/kita-public-research.md`; See the regression tests for the current verified test suite.
 
 Paired OCR restoration: native-token recall improved from 33.2% to 75.6% (blur) and 5.6% to 61.6% (low-res JPEG), with no clean-recall improvement. CORD v2 official test (95 labeled receipts): exact total extraction improved from 22/95 to 24/95, with 15 vs 16 wrong emitted totals; both approaches need work. This is not production accuracy.
 
@@ -45,22 +45,18 @@ Open http://127.0.0.1:8080. Select any published synthetic statement, select a d
 
 The full anonymized PAYSLIPS and public FinQA splits are redistributed as `datasets/payslips/data.zip` and `datasets/finqa/data.zip` with attribution. CORD originals and SEC archives can be downloaded from pinned verified sources; no private consumer records are mirrored. Both exact dataset archives were verified against their published SHA256 after GitHub upload.
 
-## V2 research checkpoint
+## V2 research results
 
-- `python scripts/finqa_retrieval.py`: full public FinQA split, 6,251 train / 883 development / 1,147 test questions; source PDF-page IDs do not cross splits. Learned evidence ranking improves macro gold-row recall@5 **80.77% → 89.14%** (+8.37 percentage points, page-cluster bootstrap 95% CI +6.38 to +10.51 points); this is evidence retrieval, not answer accuracy. See `results/finqa_retrieval.json` for the full measured comparison. No VLM inference result is available yet.
+| Experiment | Measured finding | Scope |
+|---|---|---|
+| [FinQA evidence ranking](results/finqa_retrieval.json) | 80.77% → 89.14% gold-row recall@5 (+8.37 pp, 95% CI +6.38 to +10.51) | Real public 1,147-question test; retrieval, not answer accuracy |
+| [Controlled OCR](results/visual_bank_ocr.json) | Tesseract raw/restored low-res 13/48 → 18/48 correct | Fictional 48-document four-layout challenge |
+| [RapidOCR neural OCR](results/visual_bank_rapidocr.json) | Spatial binding: clean and blur 48/48; low-res 21/48; zero wrong outputs | Same controlled fixtures; binding rules informed by prior errors |
+| [Treasury OCR](results/treasury_ocr.json) | RapidOCR 98.25% vs raw Tesseract 80.63% clean numeric-token recall; severe low-res all <4% | 30 selected real public financial report pages; native token proxy |
+| [Paddle VLM, oracle synthetic regions](results/paddlevl_oracle_crop.json) | 11/12 exact, one abstention, zero wrong | Known target-field crop, not localization |
+| [Paddle VLM, oracle real financial regions](results/treasury_vlm_crop.json) | Clean 50/50 vs Tesseract 45/50 (paired +10 pp, 95% CI +4 to +18); severe low-res both 0/50, Paddle 18 wrong emissions | 50 eligible native token crops from 25 real Treasury pages, 100 actual VLM generations |
+| [Paddle VLM, full-page pilot](results/paddlevl_bank_pilot.json) | 10/12 measured conditions; partial | Four fictional layouts; OCR prompt on entire image, not complete layout pipeline |
 
-The v2 controlled layout challenge is now measured on 48 independent synthetic fixtures (144 image conditions, 432 outcome flags). See [V2 report](docs/v2-research.md) and `results/visual_bank_ocr.json`. The shared local VLM harness is implemented, with real model inference blocked pending permitted checkpoint access; no invented scores.
+The actual official PaddleOCR-VL 0.9B weights were downloaded and hash-verified; the CPU Transformers backend ran actual inference. The full general-purpose VLM comparison is still blocked: prior SmolVLM/Donut weight access was denied, and the independent InternVL official source transfer was paused at 46,098,696 of 1,876,478,048 bytes because of slow throughput. No general-purpose VLM score is claimed. See [model provenance](models/README.md), [research report](docs/v2-research.md) and executable scripts for local acquisition, reproducibility and limitations.
 
-A separate neural OCR benchmark using actual trained RapidOCR ONNX checkpoints is also measured: explicit box binding recovered 48/48 synthetic closing balances in both clean and blurred conditions, 21/48 at low resolution, no wrong emitted; the geometry method was designed with knowledge of the synthetic layout challenge and is not a blinded production result. See `results/visual_bank_rapidocr.json` and the [V2 report](docs/v2-research.md). An official PaddleOCR-VL 1.8 checkpoint has been independently downloaded and hash-verified; inference results are not yet claimed.
-
-The verified PaddleOCR-VL source has now loaded 608 tensors in a separate local CPU runtime, and the first actual forward generated 231 tokens in 266.33 seconds, producing the correct closing balance on one synthetic image; 3/12 pilot conditions now completed on one layout, not a full score. See `results/paddlevl_acquisition.json`. An additional real U.S. Treasury PDF numerical recovery protocol uses three original reports, totaling 107 source pages and 30 preselected evaluation pages; the 180-result benchmark is complete. On 30 pages of three real public U.S. Treasury reports, RapidOCR recovered 98.25% of native numeric-token multiset occurrences on clean renderings, versus 80.63% raw Tesseract; severe low resolution collapsed both to under 4% recall. See `results/treasury_ocr.json`. This is a real financial document numeric-text proxy, not field accuracy.
-
-Partial VLM execution records are in `results/paddlevl_bank_pilot.json` (explicitly partial until all planned cases finish).
-
-The Paddle VLM runner supports partial checkpoints and `--resume` for long CPU runs.
-
-A separate, completed actual VLM recognition diagnostic with known synthetic field-region crops recovered 11/12 values, 1 abstention, no wrong emissions; this is oracle localization rather than end-to-end extraction. See `results/paddlevl_oracle_crop.json`. The full-page pilot remains partial.
-
-The research explorer includes V2 cards sourced from the committed measured result JSON. The larger real-financial oracle crop VLM-vs-Tesseract comparison is underway (50 eligible native numeric words across 25 source pages, 100 local VLM forwards planned); code `scripts/treasury_vlm_crop.py`.
-
-Official source manifests now live in `datasets/treasury/` and `models/`. General-purpose InternVL3-1B-hf acquisition is active on its independent publisher ModelScope source; see `results/internvl_acquisition.json`. No general-model score is claimed until its weights and actual forward pass complete.
+The result JSON contains per-example outcomes, timings, errors, source hashes and explicit status. The local explorer shows measured results, not fabricated projections. Model weights and sensitive raw datasets are not mirrored.

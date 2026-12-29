@@ -1,12 +1,12 @@
 {
-  "status": "official_metadata_verified_transfer_in_progress",
+  "status": "official_metadata_verified_transfer_paused",
   "source": "https://www.modelscope.cn/models/OpenGVLab/InternVL3-1B-hf",
   "revision": "567862f4e02d0229cbc04febd35f78b6a4cd97c9",
   "model": "OpenGVLab/InternVL3-1B-hf",
   "publisher_safetensors_bytes": 1876478048,
-  "observed_partial_weight_bytes": 42326280,
+  "observed_partial_weight_bytes": 46098696,
   "model_card_license": "MIT project; Qwen component under Qwen License; publisher registry metadata other",
   "checkpoint_sha256": null,
   "forward_pass_completed": false,
-  "scope": "Independent general-purpose VLM, official publisher ModelScope release. Transfer currently slow; no accuracy or inference claims."
+  "scope": "Independent general-purpose VLM, official publisher ModelScope release. Transfer paused due to impractically slow throughput; no complete weight file or score. SDK resume may reuse local partial if publisher supports range requests."
 }

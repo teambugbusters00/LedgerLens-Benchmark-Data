@@ -36,7 +36,13 @@ async function mainV2(){
     v.append(el('p','Known field-region recognition: '+crop.filter(r=>r.correct).length+'/'+crop.length+' exact values; '+crop.filter(r=>r.emitted&&!r.correct).length+' wrong emitted.', 'notice'));
     v.append(el('p','The field location was supplied to the model. It did not discover that region.','muted'));
     v.append(el('p','Full-page pilot: '+pilot.completed_image_conditions+'/'+pilot.planned_image_conditions+' measured conditions ('+pilot.status.replaceAll('_',' ')+').', 'muted'));
-    v.append(el('p','Do not interpret an incomplete pilot as overall model accuracy.','muted'));
+    if(pilot.status==='completed'||pilot.status==='completed_with_errors'){
+        for(const condition of ['clean','blur','lowres_jpeg']){
+            const rows=pilot.records.filter(x=>x.condition===condition);
+            if(rows.length){bar(v,condition+' · whole-page PaddleOCR-VL',rows.filter(x=>x.correct).length/rows.length,false);v.append(el('p',rows.filter(x=>x.emitted&&!x.correct).length+' wrong, '+rows.filter(x=>!x.emitted).length+' abstained.','muted'))}
+        }
+        v.append(el('p','Four fictional layouts only; single-region OCR applied to the full image, not population accuracy.','muted'));
+    }else v.append(el('p','Do not interpret an incomplete pilot as overall model accuracy.','muted'));
     try {
         const real=await result('vlm-treasury-crop'),r=$('v2-real-vlm');
         r.hidden=false;
@@ -45,7 +51,7 @@ async function mainV2(){
             for(const condition of ['clean','lowres_jpeg']){
                 const rr=real.summary.find(x=>x.method==='paddlevl_crop'&&x.condition===condition);
                 const b=real.summary.find(x=>x.method==='tesseract_crop'&&x.condition===condition);
-                if(rr&&b){bar(r,condition+' · Tesseract',b.accuracy,true);bar(r,condition+' · PaddleOCR-VL',rr.accuracy,false)}
+                if(rr&&b){bar(r,condition+' · Tesseract',b.accuracy,true);bar(r,condition+' · PaddleOCR-VL',rr.accuracy,false);r.append(el('p',`Wrong outputs: Tesseract ${b.wrong}/${b.n}, PaddleOCR-VL ${rr.wrong}/${rr.n}. Abstained: ${b.abstained} and ${rr.abstained}.`,'muted'))}
             }
         }
     } catch (_) { /* This separate experiment is optional until published. */ }

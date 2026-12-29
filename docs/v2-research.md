@@ -37,29 +37,6 @@ The raw/clean method missed every right-header and side-summary layout. It succe
 
 Reproduce (requires Tesseract and DejaVu fonts): `python scripts/visual_benchmark.py --dataset bank --output results/visual_bank_ocr.json`. Full per-example outcome flags and font checksums are in the result JSON.
 
-## Visual model comparison (planned, not scored)
-
-`scripts/vlm_benchmark.py` implements a single local-only evaluation runner with shared fixed transformations, exact numeric comparison, abstention, error reporting, per-image timing and resumable outputs. The adapter/strict-output-parser tests are exercised, but no pretrained VLM forward pass has completed in this environment.
-
-| Model | Source and pinned revision | Scope |
-|---|---|---|
-| SmolVLM 256M | [HuggingFaceTB/SmolVLM-256M-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct), `d039ab0d4b9311b617e8ffec1d06c8464364aeb3` | General-purpose |
-| SmolVLM 2.2B | [HuggingFaceTB/SmolVLM-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct), `bb436dc36521da6d8cf80a8fdeb12e6b2e323f81` | General-purpose |
-| Donut CORD | [NAVER CLOVA](https://huggingface.co/naver-clova-ix/donut-base-finetuned-cord-v2), `8003d433113256b4ce3a0f5bf604b29ff78a7451` | Specialized on CORD, valid in-domain comparison only |
-
-Model references: [SmolVLM official guide](https://huggingface.co/blog/smolvlm), [Donut documentation](https://huggingface.co/docs/transformers/en/model_doc/donut). No claims excluding pretraining overlap.
-
-Run with authorized, independently acquired local checkpoint snapshots and a compatible Transformers 4.x + PyTorch >=2.6 environment (actual package versions and checkpoint file hashes recorded). The runner disables remote model access and remote code; it does not download checkpoints or call remote inference. SmolVLM requires safetensors; the original pinned Donut release uses restricted weights-only PyTorch loading. Choose device and compatible precision for the machine.
-
-```bash
-python scripts/vlm_benchmark.py --model smol256 --snapshot /path/to/pinned/snapshot --dataset bank --device cpu --dtype bfloat16 --output results/vlm_smol256_bank.json
-python scripts/vlm_benchmark.py --model donut --snapshot /path/to/pinned/snapshot --dataset cord --device cpu --dtype float32 --output results/vlm_donut_cord.json
-```
-
-CORD is the official real public 100-image split and its pinned SHA256; its raw images are not redistributed. Use an already permitted local archive at `data/raw/cord/test.parquet` or specify `--cord`. Only valid monetary labels participate; model outputs and source scans are not published. All models, including OCR baselines, should be run on identical selected cases, separately by condition. Donut cannot be run as a bank-question-answering model. Distinguish model errors from abstentions.
-
-**Current blocker:** environment policy blocked the earlier Hugging Face weight transfer, and the original local CORD image cache was lost after a cloud reconnect. No VLM accuracy, latency or head-to-head scores are available. Checkpoints are not rehosted or mirrored. The actual FinQA and bank OCR results above remain reproducible from the repository and local dependencies.
-
 ## Independent neural OCR model (measured)
 
 An official [RapidOCR PyPI wheel](https://pypi.org/project/rapidocr/3.9.2/) bundles publisher-supplied trained ONNX weights; the [installation documentation](https://github.com/RapidAI/RapidOCRDocs/blob/main/docs/install_usage/rapidocr/install.en.md) confirms bundled detection, recognition and orientation models. These are genuine neural OCR models, **not VLMs**. No weights are redistributed by LedgerLens. Model files are pinned by actual SHA-256 in the output (PP-OCRv6 detection and recognition plus orientation classifier); runtime versions and per-image timings are recorded. All 144 image conditions ran, with three extraction outcomes each, zero execution errors. An explicit spatial amount binding is compared with reading-line parsing on the same neural OCR output.
@@ -76,10 +53,10 @@ Reproduce in a separate CPU environment, using `requirements-rapidocr.txt` in ad
 
 ## Independent official VLM acquisition
 
-[PaddlePaddle's official PaddleOCR-VL 1.8 documentation](https://github.com/paddlepaddle/paddleocr/blob/main/docs/version3.x/algorithm/PaddleOCR-VL/PaddleOCR-VL-1.8.en.md) supplies a direct [BOS model archive](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PaddleOCR-VL-1.8_infer.tar), independent from the previously attempted Hugging Face SmolVLM and Donut checkpoints. Original tar downloaded in full: 1,930,455,040 bytes; MD5 `4e62469079a494feef6912fd482c0d1e` matches publisher header; measured archive SHA256 `d005ad7aa332788b8d0b8ca9bba3a65d026f0a201abb8caf95f6a3dd2abea7b3`, extracted `model.safetensors` SHA256 `f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61`. The 0.9B VLM acquisition and first actual forward pass are verified (see later execution checkpoint). No weights are committed to GitHub.
+[PaddlePaddle's official PaddleOCR-VL 1.8 documentation](https://github.com/paddlepaddle/paddleocr/blob/main/docs/version3.x/algorithm/PaddleOCR-VL/PaddleOCR-VL-1.8.en.md) supplies a direct [BOS model archive](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PaddleOCR-VL-1.8_infer.tar), independent from the previously attempted Hugging Face SmolVLM and Donut checkpoints. Original tar downloaded in full: 1,930,455,040 bytes; MD5 `4e62469079a494feef6912fd482c0d1e` matches publisher header; measured archive SHA256 `d005ad7aa332788b8d0b8ca9bba3a65d026f0a201abb8caf95f6a3dd2abea7b3`, extracted `model.safetensors` SHA256 `f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61`. The 0.9B VLM acquisition and actual forward passes are verified (see measured experiments below). No weights are committed to GitHub.
 
 
-The native Paddle CPU backend exhausted this machine's available memory while loading weights and exited 137, without a forward pass. The official Transformers local-region API was installed separately from the publisher-approved CPU PyTorch wheels and Transformers PyPI runtime. The same BOS snapshot successfully loaded all 608 tensors in 26.34 seconds on CPU, bfloat16, with memory-efficient local loading; no remote code or inference endpoint. Compatibility warnings were retained: a rope-parameter config key and different embedding/output tensors that the loader did not tie. A first actual full-page forward pass has now completed; see the execution checkpoint below. See `results/paddlevl_acquisition.json` and `scripts/paddle_vlm_benchmark.py`. The adapter uses a single-region `OCR:` prompt on full-page images, not a substitute for the complete PaddleOCR layout pipeline.
+The native Paddle CPU backend exhausted this machine's available memory while loading weights and exited 137, without a forward pass. The official Transformers local-region API was installed separately from the publisher-approved CPU PyTorch wheels and Transformers PyPI runtime. The same BOS snapshot successfully loaded all 608 tensors in 26.34 seconds on CPU, bfloat16, with memory-efficient local loading; no remote code or inference endpoint. Compatibility warnings were retained: a rope-parameter config key and different embedding/output tensors that the loader did not tie. The same checkpoint was used for the full-page and oracle-region experiments below. See `results/paddlevl_acquisition.json` and `scripts/paddle_vlm_benchmark.py`. The adapter uses a single-region `OCR:` prompt on full-page images, not a substitute for the complete PaddleOCR layout pipeline.
 
 For an authorized local run, follow the [official PyTorch CPU installation instructions](https://pytorch.org/get-started/previous-versions/) for PyTorch 2.9.1 and torchvision 0.24.1, then install Transformers 5.25.0, accelerate and compatible dependencies. The actual environment records the checkpoint and package versions. Do not use a remote service for these tasks.
 
@@ -92,11 +69,6 @@ A full `--per-layout 12` execution covers all 48 synthetic pages; omit that opti
 ## External real public financial reports (source audit)
 
 Three original U.S. Treasury Monthly Treasury Statements from [the Treasury publication archive](https://fiscal.treasury.gov/accounting/monthly-treasury-statement/previous) were downloaded and digest-verified: [January 2002](https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0102.pdf) (32 pages), [March 2015](https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0315.pdf) (36), and [October 2024](https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts1024.pdf) (39). The overall source set is 107 pages. Ten evenly spaced pages from each original PDF, excluding the initial cover/index pages, form a pre-specified 30-page evaluation. It uses actual public government financial figures, not synthetic content, with controlled rendering/degradation and native PDF numeric-token multisets as a proxy, not hand-labeled financial cell values. The clean and low-resolution run compares Tesseract raw/restored and RapidOCR. Only source hashes, counts and numeric recovery summaries are retained. The complete measured results are below. `scripts/treasury_ocr.py` contains the pinned URLs/digests and executable experiment; source PDFs are not rehosted.
-
-
-### First actual VLM execution (partial, not a score)
-
-The memory-efficient CPU backend generated **231 tokens in 266.33 seconds** on the first whole-page synthetic right-header statement and emitted the exact closing balance. No execution error, no generation cap reached. This is one image condition out of a fixed 12-condition pilot and does not establish overall accuracy, robustness or generalization. CPU timing was measured while other benchmark work was running. The full-page benchmark is computationally slow (the first observed forward took about 4.4 minutes). Current partial outcomes: `results/paddlevl_bank_pilot.json`; result status is explicitly partial, not completed. The prior no-score statements refer to earlier checkpoints.
 
 
 ### Real Treasury document results (completed)
@@ -131,25 +103,52 @@ A separate diagnostic supplies the four predefined synthetic field-region bounds
 
 Total: 11/12 correct, 1 abstention, zero wrong emitted, zero execution errors. Recognition on a supplied field region is much simpler than whole-page extraction; it cannot establish field localization, production bank accuracy, or the robustness of automatic crop selection. This intentionally small diagnostic motivates a larger real-financial oracle token test; it does not replace the full-page pilot. Reproduce: `python scripts/paddle_oracle_crop.py --root /path/to/PaddleOCR-VL-1.8_infer --output results/paddlevl_oracle_crop.json`.
 
-Whole-page pilot progress: 3 of 12 intended image conditions have actually completed, all three from the same right-header fixture (clean, blur, low-resolution), all exact closing balances. The observed times are 266.33s, 207.77s and 59.03s, respectively. All generation caps were unhit and no errors were reported. Remaining layout families are not yet scored; do not convert this partial result to an accuracy claim.
+
+## Real financial numeric-region VLM comparison (completed)
+
+A paired experiment uses 50 comma-grouped numeric word crops selected deterministically from 25 of the pre-specified 30 Treasury report pages. The oracle PDF word coordinates supply localization; the exact numeric string comes from native PDF text, not independently hand-annotated financial cells. Each crop is rendered in clean and deliberately severe low-resolution JPEG conditions, using the same crop for PaddleOCR-VL and Tesseract.
+
+| Condition | Method | Exact / 50 | Wrong | Abstain | Mean inference seconds |
+|---|---|---:|---:|---:|---:|
+| Clean | PaddleOCR-VL | 50 | 0 | 0 | 9.89 |
+| Clean | Tesseract | 45 | 4 | 1 | 0.43 |
+| Severe low resolution | PaddleOCR-VL | 0 | 18 | 32 | 9.88 |
+| Severe low resolution | Tesseract | 0 | 0 | 50 | 0.35 |
+
+100 actual VLM generations and 100 OCR observations; zero execution errors. Clean paired accuracy gains +10 percentage points (2,000 source-page cluster bootstrap resamples, 95% CI +4 to +18 points, 25 clusters). Crucially, the neural VLM emitted 18 wrong values at extreme degradation, where Tesseract abstained on all 50. A correct-looking numeric output is not necessarily credible. This is a small oracle-region recognition study on public report renderings; it does not establish field localization, commercial bank performance, or generalization to original scans. Reproduce: `python scripts/treasury_vlm_crop.py --root /path/to/treasury --checkpoint /path/to/PaddleOCR-VL-1.8_infer --output results/treasury_vlm_crop.json`.
+
+## Whole-page VLM pilot (partial)
+
+10 of 12 planned image conditions have completed at this checkpoint. The benchmark runs one fixture from each of four controlled fictional bank-statement layouts on three image conditions, using a single-region OCR prompt over the full page. No overall accuracy until all conditions complete. See `results/paddlevl_bank_pilot.json`. Resume from the measured output with `--resume`; the runner validates checkpoint identity and planned image conditions.
+
+## Additional visual model comparison (not yet scored)
+
+`scripts/vlm_benchmark.py` implements a single local-only evaluation runner with shared fixed transformations, exact numeric comparison, abstention, error reporting, per-image timing and resumable outputs. The adapter/strict-output-parser tests are exercised, but no forward pass has completed for the three checkpoints in this section. A separate PaddleOCR-VL experiment is measured below.
+
+| Model | Source and pinned revision | Scope |
+|---|---|---|
+| SmolVLM 256M | [HuggingFaceTB/SmolVLM-256M-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct), `d039ab0d4b9311b617e8ffec1d06c8464364aeb3` | General-purpose |
+| SmolVLM 2.2B | [HuggingFaceTB/SmolVLM-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct), `bb436dc36521da6d8cf80a8fdeb12e6b2e323f81` | General-purpose |
+| Donut CORD | [NAVER CLOVA](https://huggingface.co/naver-clova-ix/donut-base-finetuned-cord-v2), `8003d433113256b4ce3a0f5bf604b29ff78a7451` | Specialized on CORD, valid in-domain comparison only |
+
+Model references: [SmolVLM official guide](https://huggingface.co/blog/smolvlm), [Donut documentation](https://huggingface.co/docs/transformers/en/model_doc/donut). No claims excluding pretraining overlap.
+
+Run with authorized, independently acquired local checkpoint snapshots and a compatible Transformers 4.x + PyTorch >=2.6 environment (actual package versions and checkpoint file hashes recorded). The runner disables remote model access and remote code; it does not download checkpoints or call remote inference. SmolVLM requires safetensors; the original pinned Donut release uses restricted weights-only PyTorch loading. Choose device and compatible precision for the machine.
+
+```bash
+python scripts/vlm_benchmark.py --model smol256 --snapshot /path/to/pinned/snapshot --dataset bank --device cpu --dtype bfloat16 --output results/vlm_smol256_bank.json
+python scripts/vlm_benchmark.py --model donut --snapshot /path/to/pinned/snapshot --dataset cord --device cpu --dtype float32 --output results/vlm_donut_cord.json
+```
+
+CORD is the official real public 100-image split and its pinned SHA256; its raw images are not redistributed. Use an already permitted local archive at `data/raw/cord/test.parquet` or specify `--cord`. Only valid monetary labels participate; model outputs and source scans are not published. All models, including OCR baselines, should be run on identical selected cases, separately by condition. Donut cannot be run as a bank-question-answering model. Distinguish model errors from abstentions.
+
+**Current blocker:** environment policy blocked the earlier Hugging Face weight transfer, and the original local CORD image cache was lost after a cloud reconnect. No accuracy, latency or head-to-head scores are available for these three checkpoints. Checkpoints are not rehosted or mirrored. The actual FinQA and bank OCR results above remain reproducible from the repository and local dependencies.
 
 
-### Real-financial VLM recognition protocol (active)
+## General-purpose VLM acquisition (paused)
 
-On the original 30 preselected U.S. Treasury report pages, a fixed selection rule takes up to two evenly spaced comma-grouped numeric words per page, using the native word boxes for **oracle localization**. Five pages had no eligible numeric words; the selected set is 50 numeric tokens across 25 source pages. Each crop is obtained after whole-page rendering/degradation, padded and upscaled by a fixed policy, with the same pixels given to Tesseract (single-line mode) and the actual local PaddleOCR-VL model. There are 100 intended model forward calls and 100 paired OCR comparisons (200 outcome records). Token strings are exact signed native-PDF text references, not independently audited financial fields. These are genuine published financial-document pages, not synthetic content, but the token locations are supplied to each system. The result is not end-to-end extraction.
+The independent official [OpenGVLab ModelScope repository](https://www.modelscope.cn/models/OpenGVLab/InternVL3-1B-hf), revision `567862f4e02d0229cbc04febd35f78b6a4cd97c9`, lists a 1,876,478,048-byte safetensors checkpoint. Publisher transfer was paused cleanly at 46,098,696 bytes due to impractically slow throughput. No complete checkpoint digest, model load or forward pass is claimed. The local partial can be reused by the official SDK if range requests are supported. Run `python scripts/fetch_internvl.py --root /path/to/internvl` from an authorized environment, then `python scripts/internvl_benchmark.py --root /path/to/internvl/snapshot --manifest /path/to/internvl/manifest.json --dataset bank --output results/internvl_bank.json` (and `--dataset treasury --treasury /path/to/treasury` for real oracle regions). No remote model inference or upload of financial records is needed. Adapters are syntax-checked; actual InternVL execution remains unverified. The ModelScope source is an independent model, not an alternate mirror of previously denied weights.
 
-The experiment saves checkpointed outcomes during execution. No final comparison is claimed yet. Its source is `scripts/treasury_vlm_crop.py`; preselected URLs/digests and page choices are inherited from `treasury_ocr.py`. Final scores and page-cluster bootstrap comparisons will be published when all outcomes finish.
+## Evidence explorer and next steps
 
-### Evidence explorer
-
-The local research explorer now presents the v2 measured JSON outputs, including the external Treasury numeric-text results, real FinQA retrieval, synthetic closing-balance comparison, and explicitly labeled VLM partial/region statuses. The transaction evidence viewer remains unchanged. Run `python server.py` to inspect the cards locally.
-
-
-Current checked-in progress snapshots (not final metrics): full-page VLM pilot has 4/12 measured conditions; the larger real oracle-token run has 28/200 paired outcomes (14 actual VLM generations), no errors reported so far. The local explorer shows the execution status. No overall score will be advertised until the planned set is complete.
-
-
-### Independent general-purpose VLM source (acquisition only)
-
-The official [OpenGVLab ModelScope repository](https://www.modelscope.cn/models/OpenGVLab/InternVL3-1B-hf) was reachable and its publisher API returned exact git revision `567862f4e02d0229cbc04febd35f78b6a4cd97c9` and 1,876,478,048-byte safetensors file. It is the native Transformers variant of a different general-purpose image-text model, not a download mirror of earlier denied SmolVLM/Donut resources. Transfer from the official publisher is active but slow; no complete checkpoint digest, load or inference is claimed. Model card indicates MIT project with a Qwen-licensed component. No model weights are republished. The reproducible optional acquisition recipe is `scripts/fetch_internvl.py`; `scripts/internvl_benchmark.py` contains the paired general-model benchmark design matching the Paddle full-page pilot and the real Treasury oracle-token task. These adapters have been syntax-checked; actual InternVL inference awaits the official transfer.
-
-Current durable snapshots: the whole-page Paddle pilot has 6/12 measured conditions (two layout families, not an overall score), and the real-financial oracle crop run has 142/200 measured paired outcomes, explicitly marked partial. Both long CPU benchmark scripts support safe resume with strict configuration identity. The final report will separate completed comparisons from ongoing model runs.
+Run `python server.py` for the local research explorer, which displays the committed measured results and distinct oracle/full-page status. Independent manually labeled real financial layouts, OCR field localization, broader full-page VLM evaluation, CORD real image comparison, and externally validated decision thresholds remain future work. These results support review and abstention for degraded documents, not deployment into lending decisions.

@@ -39,7 +39,7 @@
   "note": "Synthetic controlled statement fixtures",
   "status": "partial_running",
   "planned_image_conditions": 12,
-  "completed_image_conditions": 9,
+  "completed_image_conditions": 10,
   "records": [
     {
       "id": "right_header-00",
@@ -156,6 +156,19 @@
       "error": false,
       "seconds": 90.4405,
       "generated_tokens": 215,
+      "generation_cap_reached": false
+    },
+    {
+      "id": "split_columns-00",
+      "dataset": "bank",
+      "layout": "split_columns",
+      "condition": "clean",
+      "method": "paddlevl_ocr",
+      "correct": true,
+      "emitted": true,
+      "error": false,
+      "seconds": 210.915,
+      "generated_tokens": 317,
       "generation_cap_reached": false
     }
   ]
