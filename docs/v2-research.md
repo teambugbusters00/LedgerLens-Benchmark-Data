@@ -59,3 +59,21 @@ python scripts/vlm_benchmark.py --model donut --snapshot /path/to/pinned/snapsho
 CORD is the official real public 100-image split and its pinned SHA256; its raw images are not redistributed. Use an already permitted local archive at `data/raw/cord/test.parquet` or specify `--cord`. Only valid monetary labels participate; model outputs and source scans are not published. All models, including OCR baselines, should be run on identical selected cases, separately by condition. Donut cannot be run as a bank-question-answering model. Distinguish model errors from abstentions.
 
 **Current blocker:** environment policy blocked the earlier Hugging Face weight transfer, and the original local CORD image cache was lost after a cloud reconnect. No VLM accuracy, latency or head-to-head scores are available. Checkpoints are not rehosted or mirrored. The actual FinQA and bank OCR results above remain reproducible from the repository and local dependencies.
+
+## Independent neural OCR model (measured)
+
+An official [RapidOCR PyPI wheel](https://pypi.org/project/rapidocr/3.9.2/) bundles publisher-supplied trained ONNX weights; the [installation documentation](https://github.com/RapidAI/RapidOCRDocs/blob/main/docs/install_usage/rapidocr/install.en.md) confirms bundled detection, recognition and orientation models. These are genuine neural OCR models, **not VLMs**. No weights are redistributed by LedgerLens. Model files are pinned by actual SHA-256 in the output (PP-OCRv6 detection and recognition plus orientation classifier); runtime versions and per-image timings are recorded. All 144 image conditions ran, with three extraction outcomes each, zero execution errors. An explicit spatial amount binding is compared with reading-line parsing on the same neural OCR output.
+
+| Condition | Neural OCR, line parser correct / wrong | Neural OCR + box binding correct / wrong | Agreement correct / wrong |
+|---|---:|---:|---:|
+| Clean | 24 / 12 | 48 / 0 | 24 / 0 |
+| Blur | 24 / 12 | 48 / 0 | 24 / 0 |
+| Low-res JPEG | 16 / 5 | 21 / 0 | 16 / 0 |
+
+Each condition has 48 examples; remaining outcomes are abstentions. The box method benefits from explicit labels and their spatial separation in these synthetic layouts. Importantly, the geometry design was informed by the earlier Tesseract layout failures, so this is an **exploratory controlled evaluation**, not a blinded held-out test of the binding rules. Zero wrong emissions on this sample is not guaranteed reliability. Low resolution remains a meaningful weakness (27/48 abstentions with box binding). The neural OCR checkpoint itself was not trained on these fixtures.
+
+Reproduce in a separate CPU environment, using `requirements-rapidocr.txt` in addition to the Pillow dependency. `python scripts/rapidocr_benchmark.py --dataset bank --workers 3 --output results/visual_bank_rapidocr.json`. Full outcome flags, per-layout breakdown, model digests and timing are in the result JSON. The result uses the same image transformation and fixed 48 bank fixtures as the Tesseract test.
+
+## Independent official VLM acquisition
+
+[PaddlePaddle's official PaddleOCR-VL 1.8 documentation](https://github.com/paddlepaddle/paddleocr/blob/main/docs/version3.x/algorithm/PaddleOCR-VL/PaddleOCR-VL-1.8.en.md) supplies a direct [BOS model archive](https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PaddleOCR-VL-1.8_infer.tar), independent from the previously attempted Hugging Face SmolVLM and Donut checkpoints. Original tar downloaded in full: 1,930,455,040 bytes; MD5 `4e62469079a494feef6912fd482c0d1e` matches publisher header; measured archive SHA256 `d005ad7aa332788b8d0b8ca9bba3a65d026f0a201abb8caf95f6a3dd2abea7b3`, extracted `model.safetensors` SHA256 `f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61`. The 0.9B VLM is acquired but not yet a verified inference result at this checkpoint. No weights are committed to GitHub.
