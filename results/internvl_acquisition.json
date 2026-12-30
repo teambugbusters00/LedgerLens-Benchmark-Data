@@ -1,5 +1,5 @@
 {
-  "status": "official_metadata_verified_transfer_paused",
+  "status": "official_metadata_verified_download_incomplete",
   "source": "https://www.modelscope.cn/models/OpenGVLab/InternVL3-1B-hf",
   "revision": "567862f4e02d0229cbc04febd35f78b6a4cd97c9",
   "model": "OpenGVLab/InternVL3-1B-hf",
@@ -8,5 +8,30 @@
   "model_card_license": "MIT project; Qwen component under Qwen License; publisher registry metadata other",
   "checkpoint_sha256": null,
   "forward_pass_completed": false,
-  "scope": "Independent general-purpose VLM, official publisher ModelScope release. Transfer paused due to impractically slow throughput; no complete weight file or score. SDK resume may reuse local partial if publisher supports range requests."
+  "scope": "Independent general-purpose VLM, official publisher ModelScope release. No completed checkpoint, model load or forward pass. Local and CI bounded acquisition attempts stopped due to throughput; no retries scheduled.",
+  "local_attempt": {
+    "observed_partial_weight_bytes": 46098696,
+    "partial_available": false,
+    "outcome": "Paused due to slow throughput; cloud workspace later reset."
+  },
+  "ci_attempt": {
+    "provider": "GitHub Actions standard public-repository runner",
+    "run_url": "https://github.com/teambugbusters00/LedgerLens-Benchmark-Data/actions/runs/52650171132",
+    "run_id": 52650171132,
+    "job_id": 162933237472,
+    "branch": "research/internvl-ci-pilot",
+    "workflow_commit": "19d8808f27397041a99d5cc1182490fc3f7ffda8",
+    "conclusion": "failure",
+    "dependency_installation": "success",
+    "acquisition": "timeout",
+    "acquisition_timeout_seconds": 1080,
+    "observed_partial_weight_bytes": 488233596,
+    "files_completed": 13,
+    "files_planned": 14,
+    "exit_code": 124,
+    "ended_at_utc": "2026-12-30T01:15:28Z",
+    "inference": "skipped",
+    "artifacts_count": 0,
+    "partial_available": false
+  }
 }
