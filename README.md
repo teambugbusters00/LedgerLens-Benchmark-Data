@@ -45,6 +45,19 @@ Open http://127.0.0.1:8080. Select any published synthetic statement, select a d
 
 The full anonymized PAYSLIPS and public FinQA splits are redistributed as `datasets/payslips/data.zip` and `datasets/finqa/data.zip` with attribution. CORD originals and SEC archives can be downloaded from pinned verified sources; no private consumer records are mirrored. Both exact dataset archives were verified against their published SHA256 after GitHub upload.
 
+## V3 — independently referenced full-page financial extraction
+
+[Research report](docs/v3-full-table.md) · [Verified measurements](results/dts_v3.json) · [Pinned source manifest](datasets/treasury-dts-v3/source-manifest.json)
+
+12 held-out official U.S. Treasury Daily Treasury Statements (48 complete PDF pages, 2,150 category rows, 6,450 reference monetary cells). Exact normalized label matching is primary.
+
+- RapidOCR spatial: 6,209/6,450 correct clean fields (96.26% recall), 83.79% precision; 1,201 wrong/unpaired emissions.
+- Tesseract spatial: 5,076 correct (78.70% recall), 98.18% precision. Compared with naive last-three binding, 35 more correct and 36 fewer wrong emissions.
+- OCR agreement: 4,944 correct (76.65% recall), 96.58% precision, 175 wrong/unpaired emissions. Secondary fuzzy-label scoring: 5,119 correct, zero observed wrong clean emissions (79.36% recall) and 3,152 correct, zero observed wrong moderate emissions (48.87% recall).
+- Severe degradation: all raster methods abstained; 0% recall. No complete document was exactly reconstructed. This is a government cash-table benchmark, not retail bank-account data or a direct comparison with Kita.
+
+The frozen 12-date run completed on CPU with 408 measurements, pinned official PDF/API hashes, and all failures retained. [Reproducible run](https://github.com/teambugbusters00/LedgerLens-Benchmark-Data/actions/runs/52762928335).
+
 ## V2 research results
 
 | Experiment | Measured finding | Scope |
