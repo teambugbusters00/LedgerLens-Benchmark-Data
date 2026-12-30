@@ -19,7 +19,7 @@ jobs:
   run-pilot:
     if: github.repository == 'teambugbusters00/LedgerLens-Benchmark-Data'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 270
     env:
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
@@ -44,11 +44,11 @@ jobs:
           python -m pip check
           mkdir -p "$RUNNER_TEMP/ledgerlens-output"
       - name: Acquire only the distinct official pinned ModelScope checkpoint
-        timeout-minutes: 20
+        timeout-minutes: 120
         shell: bash
         run: |
           set +e
-          timeout --signal=INT --kill-after=30s 18m python -u scripts/fetch_internvl.py --root "$RUNNER_TEMP/internvl"
+          timeout --signal=INT --kill-after=30s 118m python -u scripts/fetch_internvl.py --root "$RUNNER_TEMP/internvl"
           rc=$?
           set -e
           if [ "$rc" -ne 0 ]; then
@@ -58,7 +58,7 @@ jobs:
           fi
           cp "$RUNNER_TEMP/internvl/manifest.json" "$RUNNER_TEMP/ledgerlens-output/checkpoint-manifest.json"
       - name: Verify task fixtures and run synthetic pilot
-        timeout-minutes: 24
+        timeout-minutes: 45
         shell: bash
         run: |
           python - <<'PY'
@@ -95,7 +95,7 @@ jobs:
               assert hashlib.sha256(p.read_bytes()).hexdigest()==spec['sha256'], name
           PY
       - name: Real Treasury oracle numeric crop comparison
-        timeout-minutes: 25
+        timeout-minutes: 80
         shell: bash
         run: |
           python -u scripts/internvl_benchmark.py --root "$RUNNER_TEMP/internvl/snapshot" --manifest "$RUNNER_TEMP/internvl/manifest.json" --dataset treasury --treasury "$RUNNER_TEMP/treasury" --output "$RUNNER_TEMP/ledgerlens-output/internvl-treasury.json"
