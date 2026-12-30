@@ -1,14 +1,14 @@
 {
-  "status": "official_metadata_verified_download_incomplete",
+  "status": "checkpoint_acquisition_verified_fixture_mismatch_inference_skipped",
   "source": "https://www.modelscope.cn/models/OpenGVLab/InternVL3-1B-hf",
   "revision": "567862f4e02d0229cbc04febd35f78b6a4cd97c9",
   "model": "OpenGVLab/InternVL3-1B-hf",
   "publisher_safetensors_bytes": 1876478048,
   "observed_partial_weight_bytes": 46098696,
   "model_card_license": "MIT project; Qwen component under Qwen License; publisher registry metadata other",
-  "checkpoint_sha256": null,
+  "checkpoint_sha256": "fdf8d51c7db5e31938300642b1bebce7f28592a2adefafc931cb8c21a8395517",
   "forward_pass_completed": false,
-  "scope": "Independent general-purpose VLM, official publisher ModelScope release. No completed checkpoint, model load or forward pass. Local and CI bounded acquisition attempts stopped due to throughput; no retries scheduled.",
+  "scope": "Independent official ModelScope checkpoint fully acquired in bounded GitHub Actions run 52740251089. Model was not loaded or executed because fixture font hashes differed. The ephemeral runner has ended and weights were not retained or redistributed. No accuracy claim.",
   "local_attempt": {
     "observed_partial_weight_bytes": 46098696,
     "partial_available": false,
@@ -33,5 +33,35 @@
     "inference": "skipped",
     "artifacts_count": 0,
     "partial_available": false
+  },
+  "ci_retry2": {
+    "run_id": 52726962447,
+    "job_id": 163186572184,
+    "observed_partial_weight_bytes": 1217351516,
+    "outcome": "ConnectionError after five retries at about 65%; no inference"
+  },
+  "ci_retry3": {
+    "run_id": 52740251089,
+    "job_id": 163231385004,
+    "workflow_commit": "78e339f0bc58d81b4bdf1d85a384deaa6a16909f",
+    "acquisition": "success",
+    "files_completed": 14,
+    "files_planned": 14,
+    "weight_bytes": 1876478048,
+    "download_duration_seconds": 1833,
+    "artifact_zip_sha256": "6bfe1ca54071a1c49e87dff2955da336bd05252e14810fbf7e84cbe954d8ea20",
+    "artifact_id": 18239165481,
+    "fixture_font_sha256": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+      "DejaVuSans-Bold.ttf": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895"
+    },
+    "expected_fixture_font_sha256": {
+      "DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+      "DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+    },
+    "fixture_match": false,
+    "bank_forward_passes": 0,
+    "treasury_forward_passes": 0,
+    "checkpoint_retained": false
   }
 }
