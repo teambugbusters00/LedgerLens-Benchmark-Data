@@ -55,5 +55,16 @@ async function mainV2(){
             }
         }
     } catch (_) { /* This separate experiment is optional until published. */ }
+    try {
+        const v=await result('vlm-internvl'),r=$('v2-real-vlm');
+        r.hidden=false;
+        r.append(el('h3','InternVL3 independent general-purpose VLM'));
+        r.append(el('p','100 measured oracle crops; matched prior source and case identities, prior pixel hashes unavailable. No full-page accuracy.','muted'));
+        for(const row of v.summary){
+            bar(r,row.condition+' · InternVL3',row.accuracy,false);
+            r.append(el('p',`Wrong outputs: ${row.wrong}/${row.n}; abstained: ${row.abstained}. Mean runner seconds: ${row.mean_seconds.toFixed(2)}.`,'muted'));
+        }
+        r.append(el('p','Severe low-resolution images: all 50 emitted values were wrong. Do not use this model for unattended extraction of unreadable numbers. Synthetic bank comparison intentionally skipped.','muted'));
+    } catch (_) { /* Result absent in earlier checkpoints. */ }
 }
 mainV2().catch(e=>{$('v2-status').textContent='Expanded research results not available: '+e.message});

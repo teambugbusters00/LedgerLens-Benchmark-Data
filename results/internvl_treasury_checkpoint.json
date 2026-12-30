@@ -1,0 +1,62 @@
+{
+  "source": "https://www.modelscope.cn/models/OpenGVLab/InternVL3-1B-hf",
+  "revision": "567862f4e02d0229cbc04febd35f78b6a4cd97c9",
+  "files": {
+    "README.md": {
+      "bytes": 16260,
+      "sha256": "6badc5c414fd6fcb1b9927480c43213ac48c32fcc907646c3403cd04614d1078"
+    },
+    "added_tokens.json": {
+      "bytes": 811,
+      "sha256": "222d504fd2fb42e08a43b7ef6383a130483d34233f506b6ccc799655de48dff8"
+    },
+    "chat_template.jinja": {
+      "bytes": 481,
+      "sha256": "b3e3fa7cdeceec1d3dfe0d17b77724baf3857714e688f3a700261567e96140eb"
+    },
+    "config.json": {
+      "bytes": 1958,
+      "sha256": "7dd610d98f11ea7d37f5086a990eca7df22f0b5d7a36c5dbf41d060b97bdf901"
+    },
+    "configuration.json": {
+      "bytes": 76,
+      "sha256": "7f5e4dab8f262b1731914cb110764c86dbfc0459a136de7cc3ae4ae375edc828"
+    },
+    "generation_config.json": {
+      "bytes": 126,
+      "sha256": "c142bebeae7dfc9ef119d3f12fb03022261ceef51320c75ead103af4d8e150c2"
+    },
+    "merges.txt": {
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "model.safetensors": {
+      "bytes": 1876478048,
+      "sha256": "fdf8d51c7db5e31938300642b1bebce7f28592a2adefafc931cb8c21a8395517"
+    },
+    "preprocessor_config.json": {
+      "bytes": 666,
+      "sha256": "af09ffbe57900d5ae07f93f4c20693559a272e32fa6c5f816132cb71985aac98"
+    },
+    "processor_config.json": {
+      "bytes": 72,
+      "sha256": "3511f4ae65c2fa5c1ab6a0fb2bb2fe767d6f0ee53ba412953b33acc892327c2a"
+    },
+    "special_tokens_map.json": {
+      "bytes": 877,
+      "sha256": "e847a86633f2470a0d9fed41b5a36ff1f4435050929aa80b28c41d28420501b2"
+    },
+    "tokenizer.json": {
+      "bytes": 11423732,
+      "sha256": "7cc80b7e20adf8bf6f6ca442bf1abfac8056bb3b7d3e0b11c9d497d3e79398c9"
+    },
+    "tokenizer_config.json": {
+      "bytes": 6861,
+      "sha256": "b336af8282760f5e596726eb9834ce20dd6625d55aa7df73030ef4c59028567f"
+    },
+    "vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  }
+}

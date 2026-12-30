@@ -1,0 +1,143 @@
+name: LedgerLens bounded InternVL reproducibility pilot
+
+on:
+  push:
+    branches:
+      - research/internvl-ci-pilot
+    paths:
+      - '.github/workflows/internvl-research.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ledgerlens-internvl-pilot
+  cancel-in-progress: false
+
+jobs:
+  run-pilot:
+    if: github.repository == 'teambugbusters00/LedgerLens-Benchmark-Data'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 320
+    env:
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '3'
+      OPENBLAS_NUM_THREADS: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - name: Check out research source (read-only)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install CPU runtime and pinned dependencies
+        timeout-minutes: 12
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/internvl-venv"
+          echo "$RUNNER_TEMP/internvl-venv/bin" >> "$GITHUB_PATH"
+          source "$RUNNER_TEMP/internvl-venv/bin/activate"
+          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchvision==0.24.1
+          python -m pip install --no-cache-dir 'modelscope[hub]==1.40.3' transformers==5.25.0 accelerate sentencepiece protobuf Pillow==13.0.0 PyMuPDF==1.26.6 numpy==2.3.5
+          python -m pip check
+          mkdir -p "$RUNNER_TEMP/ledgerlens-output"
+      - name: Fetch original Treasury PDFs with exact source hashes
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/treasury"
+          PYTHONPATH=scripts python - <<'PY'
+          import hashlib,os,subprocess
+          from pathlib import Path
+          from treasury_ocr import PDFS
+          root=Path(os.environ['RUNNER_TEMP'],'treasury')
+          for name,spec in PDFS.items():
+              p=root/(name+'.pdf')
+              subprocess.run(['curl','--fail','--silent','--show-error','--location','--proto','=https','--max-time','85','--output',str(p),spec['source']],check=True)
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==spec['sha256'], name
+          PY
+      - name: Preflight exact real-document cases and optional synthetic font identity
+        id: fixtures
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          import fitz,PIL
+          from treasury_vlm_crop import selected_cases,crop,CONDITIONS
+          from treasury_ocr import PDFS
+          outdir=Path(os.environ['RUNNER_TEMP'],'ledgerlens-output')
+          old=json.loads(Path('results/visual_bank_ocr.json').read_text())['font_sha256']
+          fonts=Path('/usr/share/fonts/truetype/dejavu')
+          hashes={n:hashlib.sha256((fonts/n).read_bytes()).hexdigest() if (fonts/n).exists() else None for n in old}
+          expected=json.loads(Path('results/treasury_vlm_crop.json').read_text())
+          assert expected['sources']==PDFS, 'Prior Treasury source identities differ'
+          expected_cases={(r['id'],r['doc'],r['page'],r['condition']) for r in expected['records'] if r['method']=='paddlevl_crop'}
+          cases=[]
+          for c in selected_cases(Path(os.environ['RUNNER_TEMP'],'treasury')):
+              for condition in CONDITIONS:
+                  im=crop(c,condition)
+                  cases.append({'id':c['id'],'doc':c['doc'],'page':c['page'],'condition':condition,'width':im.width,'height':im.height,'pixel_sha256':hashlib.sha256(im.tobytes()).hexdigest()})
+          actual_cases={(r['id'],r['doc'],r['page'],r['condition']) for r in cases}
+          assert len(cases)==100 and len(actual_cases)==100 and actual_cases==expected_cases, 'Real Treasury case identities differ; stop before model acquisition'
+          out={'font_sha256':hashes,'expected_font_sha256':old,'matches_prior_fixture_fonts':hashes==old,'treasury_sources':PDFS,'real_case_identity_match':True,'real_cases':cases,'Pillow':PIL.__version__,'PyMuPDF':fitz.VersionBind,'scope':'Matched prior source PDFs and oracle crop IDs; prior pixel hashes were not stored. Synthetic comparison only if exact font hashes match.'}
+          (outdir/'fixtures.json').write_text(json.dumps(out,indent=2)+'\n')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('bank_matches='+str(hashes==old).lower()+'\n')
+          print('100 real Treasury crop IDs matched; bank font exact match:',hashes==old,flush=True)
+          PY
+      - name: Acquire only the distinct official pinned ModelScope checkpoint
+        timeout-minutes: 162
+        env:
+          MODELSCOPE_DOWNLOAD_PARALLEL_WORKERS: '2'
+          MODELSCOPE_DOWNLOAD_PART_SIZE_MB: '64'
+          MODELSCOPE_DOWNLOAD_MAX_RETRIES: '10'
+          MODELSCOPE_DOWNLOAD_TIMEOUT: '120'
+        shell: bash
+        run: |
+          set +e
+          timeout --signal=INT --kill-after=30s 160m python -u scripts/fetch_internvl.py --root "$RUNNER_TEMP/internvl"
+          rc=$?
+          set -e
+          if [ "$rc" -ne 0 ]; then
+            find "$RUNNER_TEMP/internvl" -type f -name '*.incomplete' -printf '%s bytes partial\n' 2>/dev/null || true
+            echo "Official source acquisition did not complete within bounded runtime; no inference claimed."
+            exit "$rc"
+          fi
+          cp "$RUNNER_TEMP/internvl/manifest.json" "$RUNNER_TEMP/ledgerlens-output/checkpoint-manifest.json"
+      - name: Real Treasury oracle numeric crop comparison
+        timeout-minutes: 80
+        shell: bash
+        run: |
+          python -u scripts/internvl_benchmark.py --root "$RUNNER_TEMP/internvl/snapshot" --manifest "$RUNNER_TEMP/internvl/manifest.json" --dataset treasury --treasury "$RUNNER_TEMP/treasury" --output "$RUNNER_TEMP/ledgerlens-output/internvl-treasury.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads(Path(os.environ['RUNNER_TEMP'],'ledgerlens-output','internvl-treasury.json').read_text())
+          assert r['status']=='completed' and r['completed_records']==100 and len(r['records'])==100
+          PY
+      - name: Optional matched synthetic bank pilot
+        if: steps.fixtures.outputs.bank_matches == 'true'
+        timeout-minutes: 45
+        shell: bash
+        run: |
+          python -u scripts/internvl_benchmark.py --root "$RUNNER_TEMP/internvl/snapshot" --manifest "$RUNNER_TEMP/internvl/manifest.json" --dataset bank --output "$RUNNER_TEMP/ledgerlens-output/internvl-bank.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads(Path(os.environ['RUNNER_TEMP'],'ledgerlens-output','internvl-bank.json').read_text())
+          assert r['status']=='completed' and r['completed_records']==12 and len(r['records'])==12
+          PY
+      - name: Record synthetic bank skip if fonts differ
+        if: steps.fixtures.outputs.bank_matches == 'false'
+        run: echo "Synthetic bank pilot intentionally skipped because font digests differ; real Treasury comparison is independent."
+      - name: Preserve small research JSON files only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: internvl-research-json
+          path: ${{ runner.temp }}/ledgerlens-output/*.json
+          retention-days: 1
+          if-no-files-found: warn
