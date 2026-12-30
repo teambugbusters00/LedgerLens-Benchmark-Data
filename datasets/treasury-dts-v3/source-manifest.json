@@ -1,0 +1,127 @@
+{
+  "requested_dates": [
+    "2024-02-15",
+    "2024-08-15",
+    "2024-11-15",
+    "2025-01-15",
+    "2025-04-15",
+    "2025-08-15",
+    "2025-11-14",
+    "2026-01-15",
+    "2026-04-15",
+    "2026-08-14",
+    "2026-11-16",
+    "2026-12-02"
+  ],
+  "sources": [
+    {
+      "date": "2024-02-15",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20240215.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2024-02-15&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "b0715286b98cc8d2059b40c192ecced4fb2e2920af58afcf2503a2e07bd1b9fb",
+      "api_sha256": "4494995ada70ff39e9ddefb6eaee85029e3370f36e881d688ba1c35e5f15f318",
+      "pages": 4,
+      "target_rows": 179
+    },
+    {
+      "date": "2024-08-15",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20240815.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2024-08-15&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "4be64953e7d1a3f622a3cfa76cd6258a86198be9b77a2ac826c9e074749bc613",
+      "api_sha256": "9f7a8935631e3aafb384b094745b5817270814815e070f0d318f215c0425e855",
+      "pages": 4,
+      "target_rows": 179
+    },
+    {
+      "date": "2024-11-15",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20241115.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2024-11-15&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "5074a1629cc2bbf354476b54a2aea53bee58b2f464e31e83b516f83f21e641d8",
+      "api_sha256": "618d38cbee2da5b771bb3f05c8b73a7339b59ac57aebaef7a41acfbcfc7bd9b4",
+      "pages": 4,
+      "target_rows": 181
+    },
+    {
+      "date": "2025-01-15",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20250115.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2025-01-15&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "21b87ad8601b7ae5e85309e7a1a5b0c7cf225add9e92038a956eb91a2c40bf69",
+      "api_sha256": "0fc20853faaab3a7ca47d1aa57159265a73475c7a794ca9a155b3a62499abbb9",
+      "pages": 4,
+      "target_rows": 181
+    },
+    {
+      "date": "2025-04-15",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20250415.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2025-04-15&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "9c74c22e4cd69ec48060a86fe6a5371eb9094b823d75683bd7d04fabaf2d23fc",
+      "api_sha256": "ac71f1d24a42ea933c9efdc7e37e8badbd785bcd04461148080b765c7b7bdd1f",
+      "pages": 4,
+      "target_rows": 181
+    },
+    {
+      "date": "2025-08-15",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20250815.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2025-08-15&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "5ef6732eb11d5400d3c9d22fee0f05d84d3bdbc564d24e9e628eee2a3808b3c2",
+      "api_sha256": "beadef93c9a482c76ad01905e4313900c6bc919bbb1363aa39f4ab5cfea8dea4",
+      "pages": 4,
+      "target_rows": 181
+    },
+    {
+      "date": "2025-11-14",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20251114.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2025-11-14&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "3123d15f397dee707dd6412fe4fdf3b24ce605337f1411b007f499ab4fc53054",
+      "api_sha256": "9e891db7265fa564c77b6f84beaa34d2af653d9d77ae14cc967b556f31c6f4af",
+      "pages": 4,
+      "target_rows": 178
+    },
+    {
+      "date": "2026-01-15",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20260115.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2026-01-15&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "92a8cfaf2ac4189181c8c423008b93e6638e914a25b3e7d1cdfd8804f8e7b2a3",
+      "api_sha256": "9c524b334f17b659d39283451b2f3fed9b47fbecb7cb30c1655d4ddd4999269d",
+      "pages": 4,
+      "target_rows": 178
+    },
+    {
+      "date": "2026-04-15",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20260415.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2026-04-15&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "2b5146d646074ac9d9a858bd85e980274444f2dedd4c8b36c03063ca816ac9a1",
+      "api_sha256": "d849787260f2feb4d69aabe6db729c6a4d66a8c5c7c57da2a39bc12dbba6e750",
+      "pages": 4,
+      "target_rows": 178
+    },
+    {
+      "date": "2026-08-14",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20260814.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2026-08-14&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "1c4b0033bcb3b62ce7f6dd47223ed93e156ecca5b8d88b4f8ee0552f2d6a4791",
+      "api_sha256": "c23a98f331930c5331c92f346303ee12f5e35125a2daaeeae516688816103578",
+      "pages": 4,
+      "target_rows": 178
+    },
+    {
+      "date": "2026-11-16",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20261116.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2026-11-16&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "7ef9fc87ab9c9505400088fef40b3224fc703bbaeeef4ea017fdfa31df0d1951",
+      "api_sha256": "bb2bb52c96d00cfdf2d8976f8d32eda3ebcb72be818f3ec1f3cda2b5976388f0",
+      "pages": 4,
+      "target_rows": 178
+    },
+    {
+      "date": "2026-12-02",
+      "pdf_url": "https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_20261202.pdf",
+      "api_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date%3Aeq%3A2026-12-02&page%5Bsize%5D=500&sort=src_line_nbr",
+      "pdf_sha256": "c930345b8c0e10fdb3bf8c56710f64ce8f47474ef438052d2dad42321605781c",
+      "api_sha256": "22a545dc20c60898fabf72ed045b9815513546661aea99494041a42efbc26eed",
+      "pages": 4,
+      "target_rows": 178
+    }
+  ],
+  "failures": []
+}
