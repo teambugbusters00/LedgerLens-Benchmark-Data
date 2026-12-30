@@ -19,7 +19,7 @@ jobs:
   run-pilot:
     if: github.repository == 'teambugbusters00/LedgerLens-Benchmark-Data'
     runs-on: ubuntu-24.04
-    timeout-minutes: 270
+    timeout-minutes: 310
     env:
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
@@ -44,11 +44,16 @@ jobs:
           python -m pip check
           mkdir -p "$RUNNER_TEMP/ledgerlens-output"
       - name: Acquire only the distinct official pinned ModelScope checkpoint
-        timeout-minutes: 120
+        timeout-minutes: 162
+        env:
+          MODELSCOPE_DOWNLOAD_PARALLEL_WORKERS: '2'
+          MODELSCOPE_DOWNLOAD_PART_SIZE_MB: '64'
+          MODELSCOPE_DOWNLOAD_MAX_RETRIES: '10'
+          MODELSCOPE_DOWNLOAD_TIMEOUT: '120'
         shell: bash
         run: |
           set +e
-          timeout --signal=INT --kill-after=30s 118m python -u scripts/fetch_internvl.py --root "$RUNNER_TEMP/internvl"
+          timeout --signal=INT --kill-after=30s 160m python -u scripts/fetch_internvl.py --root "$RUNNER_TEMP/internvl"
           rc=$?
           set -e
           if [ "$rc" -ne 0 ]; then
